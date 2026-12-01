@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<html lang="pl" data-type="software" data-radius="round" data-ground="sand" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,14 +8,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Załoga AI: pracownicy AI dla małych firm">
 <meta property="og:description" content="Gotowi pracownicy AI, wdrożeni i przeszkoleni za Ciebie. Maksymalnie 300 zł miesięcznie za pracownika.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://zalogaai.pl/share.jpg">
+<meta property="og:url" content="https://zalogaai.pl/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Załoga AI">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f4f6fa">
-<!-- <link rel="canonical" href="https://zalogaai.pl/"> : po zakupie domeny -->
+<meta name="theme-color" content="#f5f0e1">
+<link rel="canonical" href="https://zalogaai.pl/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zalogaai.pl/#org", "name": "Załoga AI", "url": "https://zalogaai.pl/", "logo": "https://zalogaai.pl/favicon.svg", "description": "Wdrażamy gotowych pracowników AI w małych firmach i szkolimy zespoły.", "areaServed": "PL"}, {"@type": "WebSite", "@id": "https://zalogaai.pl/#web", "url": "https://zalogaai.pl/", "name": "Załoga AI", "inLanguage": "pl-PL", "publisher": {"@id": "https://zalogaai.pl/#org"}}, {"@type": "Service", "name": "Pracownicy AI dla małych firm", "serviceType": "Wdrożenie asystentów AI", "provider": {"@id": "https://zalogaai.pl/#org"}, "areaServed": "PL", "description": "Sześciu gotowych pracowników AI do księgowości, prawa, marketingu, biura, kadr i sprzedaży. Wdrożenie, szkolenie i opieka w cenie.", "offers": {"@type": "Offer", "priceCurrency": "PLN", "priceSpecification": {"@type": "UnitPriceSpecification", "maxPrice": 300, "priceCurrency": "PLN", "unitText": "miesiąc"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy muszę coś instalować albo konfigurować?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Całe wdrożenie robimy my: wybór pracowników, naukę na Twoich dokumentach, podłączenie narzędzi i szkolenie zespołu."}}, {"@type": "Question", "name": "Co z bezpieczeństwem danych klientów?", "acceptedAnswer": {"@type": "Answer", "text": "Pracownicy AI działają na Twoim komputerze lub serwerze, a my nie przechowujemy Twoich dokumentów. Zakres dostępu ustalamy przed startem, a ważne decyzje zatwierdza człowiek."}}, {"@type": "Question", "name": "Ile to kosztuje?", "acceptedAnswer": {"@type": "Answer", "text": "Maksymalnie 300 zł miesięcznie za jednego pracownika, dokładną kwotę ustalamy po rozmowie. Wdrożenie, szkolenie i opieka są zawsze w cenie."}}, {"@type": "Question", "name": "Czy pracownik AI zastąpi mojego pracownika?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Przejmuje powtarzalną papierologię, a Twój zespół zatwierdza szkice i zajmuje się klientami."}}, {"@type": "Question", "name": "A jeśli potrzebuję czegoś spoza listy?", "acceptedAnswer": {"@type": "Answer", "text": "Budujemy pracownika na miarę albo dodajemy automatyzację do istniejącego, pod Twoje procesy i narzędzia."}}]}]}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="stylesheet" href="fonts/fraunces.css">
+<link rel="stylesheet" href="fonts/d2.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -24,17 +29,18 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #f4f6fa; --p-surface: #ffffff; --p-ink: #0f2a4a; --p-muted: #596c85;
-  --p-accent: #2f6fed; --p-accent-ink: #ffffff; --p-action: #2f6fed; --p-action-ink: #ffffff;
-  --p-inv-bg: #0f2a4a; --p-inv-surface: #1e3755; --p-inv-ink: #f4f6fa; --p-inv-muted: #96a3b4;
-  --p-inv-accent: #f4f6fa; --p-inv-accent-ink: #0f2a4a; --p-inv-action: #f4f6fa; --p-inv-action-ink: #0f2a4a;
-  /* Fraunces na całej stronie: wytyczna klienta (zamiast rozdanej pary Familjen Grotesk) */
-  --font-display: "Fraunces", Georgia, serif;
-  --font-text: "Fraunces", Georgia, serif;
+  /* styl D2 „ciepła pracownia, ziemista”: krem, ciemny brąz, terakota, oliwka */
+  --p-bg: #f5f0e1; --p-surface: #fbf8f0; --p-ink: #2e2a22; --p-muted: #5e5544;
+  --p-accent: #a84e2b; --p-accent-ink: #fff8ee; --p-action: #a84e2b; --p-action-ink: #fff8ee;
+  --p-inv-bg: #2e2a22; --p-inv-surface: #3b362c; --p-inv-ink: #f5f0e1; --p-inv-muted: #cbc1aa;
+  --p-inv-accent: #f5f0e1; --p-inv-accent-ink: #2e2a22; --p-inv-action: #e9c39f; --p-inv-action-ink: #2e2a22;
+  --olive: #6b7b3c;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-tracking-xl: -0.03em;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
@@ -60,31 +66,31 @@
 .zmark { width: 28px; height: 28px; flex: none; display: block; }
 /* ---- hero: okno zespołu w ramie (wewnątrz wizualu) ---- */
 .hero__window { background:
-  radial-gradient(70% 90% at 15% 110%, #cfe0ff 0 45%, transparent 46%),
-  radial-gradient(60% 80% at 90% 100%, #d9efe6 0 40%, transparent 41%),
-  linear-gradient(#e7eefb, #f4f6fa); }
-.zw { background: #fff; color: #0f2a4a; border-radius: 14px; overflow: hidden; font: 400 14px/1.45 var(--font-text);
-  box-shadow: 0 0 0 1px rgb(15 42 74 / .1), 0 30px 60px -30px rgb(15 42 74 / .35); width: min(100%, 980px); margin: 24px auto 0; }
-.zw__bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-bottom: 1px solid rgb(15 42 74 / .08); font-size: 13px; color: #596c85; }
-.zw__bar b { color: #0f2a4a; font-weight: 500; } .zw__bar .sp { flex: 1; }
-.zw__dots { display: flex; gap: 6px; } .zw__dots i { width: 10px; height: 10px; border-radius: 50%; background: #dfe5ee; }
+  radial-gradient(70% 90% at 15% 110%, #ead7c0 0 45%, transparent 46%),
+  radial-gradient(60% 80% at 90% 100%, #dfe2c8 0 40%, transparent 41%),
+  linear-gradient(#efe6d3, #f5f0e1); }
+.zw { background: #fff; color: #2e2a22; border-radius: 14px; overflow: hidden; font: 400 14px/1.45 var(--font-text);
+  box-shadow: 0 0 0 1px rgb(46 42 34 / .1), 0 30px 60px -30px rgb(46 42 34 / .3); width: min(100%, 980px); margin: 24px auto 0; }
+.zw__bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-bottom: 1px solid rgb(46 42 34 / .08); font-size: 13px; color: #5e5544; }
+.zw__bar b { color: #2e2a22; font-weight: 500; } .zw__bar .sp { flex: 1; }
+.zw__dots { display: flex; gap: 6px; } .zw__dots i { width: 10px; height: 10px; border-radius: 50%; background: #e2d8c4; }
 .zw__body { display: grid; grid-template-columns: 290px 1fr; min-height: 420px; }
-.zw__team { border-right: 1px solid rgb(15 42 74 / .08); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.zw__team { border-right: 1px solid rgb(46 42 34 / .08); padding: 10px; display: grid; align-content: start; gap: 2px; }
 .zw__t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 8px; border-radius: 10px; font-size: 13px; }
-.zw__t.is-on { background: #f0f4fb; }
+.zw__t.is-on { background: #f3ecdd; }
 .zw__t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 8px; background: var(--c); display: grid; place-items: center; }
 .zw__t i img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
-.zw__t b { font-weight: 500; } .zw__t time { color: #596c85; }
-.zw__t span { grid-column: 2 / -1; color: #596c85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zw__t b { font-weight: 500; } .zw__t time { color: #5e5544; }
+.zw__t span { grid-column: 2 / -1; color: #5e5544; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zw__chat { display: grid; gap: 10px; align-content: start; padding: 18px 20px; }
 .zw__msg { max-width: 80%; padding: 10px 14px; border-radius: 6px; line-height: 1.45; }
-.zw__msg--me { justify-self: end; background: #e8eef8; color: #0f2a4a; border-bottom-right-radius: 4px; border-radius: 6px; }
-.zw__msg--bot { background: #eef6f2; color: #0f2a4a; border-bottom-left-radius: 6px; max-width: 88%; }
-.zw__msg small { display: block; margin-top: 4px; font-size: 13px; color: #596c85; }
-.zw__tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #596c85; }
-.zw__tool::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #1d9e75; border-right-color: transparent; }
-.zw__acts { display: flex; gap: 16px; font-size: 13px; font-weight: 500; } .zw__acts span { text-decoration: underline; text-underline-offset: 3px; color: #1d9e75; }
-.zw__acts span + span { color: #596c85; }
+.zw__msg--me { justify-self: end; background: #efe6d6; color: #2e2a22; border-bottom-right-radius: 4px; border-radius: 6px; }
+.zw__msg--bot { background: #ecefe0; color: #2e2a22; border-bottom-left-radius: 6px; max-width: 88%; }
+.zw__msg small { display: block; margin-top: 4px; font-size: 13px; color: #5e5544; }
+.zw__tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5e5544; }
+.zw__tool::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #4F7A55; border-right-color: transparent; }
+.zw__acts { display: flex; gap: 16px; font-size: 13px; font-weight: 500; } .zw__acts span { text-decoration: underline; text-underline-offset: 3px; color: #4F7A55; }
+.zw__acts span + span { color: #5e5544; }
 @media (max-width: 1023px) { .zw__body { grid-template-columns: 230px 1fr; } }
 @media (max-width: 639px) { .zw__body { grid-template-columns: 1fr; } .zw__team { display: none; } .zw__chat { padding: 12px 14px; font-size: 13px; } .zw__bar .sp ~ span, .zw__tool, .zw__msg small { display: none; } .zw { margin-top: 16px; } }
 
@@ -166,7 +172,7 @@
 .cmp__row { display: grid; grid-template-columns: 1.1fr 1.2fr 1.4fr; gap: var(--s-4); padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .cmp__row > :first-child { color: var(--muted); font-size: 14px; }
 .cmp__row > :last-child { font-weight: 500; color: var(--ink); }
-.cmp__row > :last-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #1d9e75; margin-right: 8px; transform: translateY(-1px); }
+.cmp__row > :last-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #4F7A55; margin-right: 8px; transform: translateY(-1px); }
 .cmp__head > * { font-size: 14px; font-weight: 500; }
 .cmp__head > :last-child { color: var(--action); }
 .cmp__head > :last-child::before { display: none; }
@@ -203,34 +209,59 @@ main > :is(section, .section) > .wrap > .fill { flex: none; }
 #rozmowa .grid { align-items: start; }
 /* kreska między sekcjami: 1px, ledwo widoczna, na szerokość treści */
 main > .section:not(.hero):not(.ground-inverse)::before, footer.closing::before {
-  content: ""; position: absolute; top: 0; height: 1px; background: rgb(15 42 74 / .12); z-index: 2;
+  content: ""; position: absolute; top: 0; height: 1px; background: rgb(46 42 34 / .14); z-index: 2;
   left: max(var(--gut), calc(50% - 640px)); right: max(var(--gut), calc(50% - 640px)); }
 #na-miare + .section::before { display: none; }
 /* tło: delikatna siatka jak papier milimetrowy, wyraźniejsza u góry */
 html { background: var(--bg); }
 body { background: transparent; position: relative; }
-body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(rgb(15 42 74 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(15 42 74 / .07) 1px, transparent 1px);
-  background-size: 32px 32px; background-position: -1px -1px;
-  -webkit-mask-image: linear-gradient(#000 0, rgb(0 0 0 / .4) 1400px, rgb(0 0 0 / .4) 100%);
-          mask-image: linear-gradient(#000 0, rgb(0 0 0 / .4) 1400px, rgb(0 0 0 / .4) 100%); }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 main > .section:not(.ground-inverse), main > .hero { background: transparent; }
 #cennik .t-stat { font-feature-settings: "tnum" 1, "lnum" 1; }
 #cennik .mo-cr__strip { text-align: center; }
 #cennik .stats > div { flex-direction: column; justify-content: flex-start; }
 #cennik .mo-cr__col { margin-right: -0.06em; }
+
+html[data-ground="sand"] { --ground-bg: #e6d3b8; --ground-surface: #efe2cc; --ground-ink: #2e2a22; --ground-muted: #5e5544; --ground-accent: #a84e2b; }
+.card h3 a { color: inherit; text-decoration: none; } .card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Wdrożenia */
+#wdrozenia .cases { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.case { background: var(--surface, #fbf8f0); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 0 rgba(46,42,34,.04), 0 12px 30px -18px rgba(46,42,34,.25); }
+.case__img { margin: 0; position: relative; aspect-ratio: 3 / 2; background: #e9dfc9; }
+.case__img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.12) saturate(.92); }
+.case__img figcaption { position: absolute; right: 8px; bottom: 8px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(46,42,34,.62); color: #f5f0e1; }
+.case__img figcaption a { color: inherit; }
+.case__body { padding: var(--s-5); flex: 1; }
+.case .case__tag { align-self: flex-start; background: color-mix(in srgb, var(--ag) 14%, transparent); color: var(--ag); border: 1px solid color-mix(in srgb, var(--ag) 30%, transparent); padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.case h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.12; margin: 0; }
+.case h4 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ag); }
+.flow { list-style: none; margin: 4px 0 0; padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--ag) 7%, #fbf8f0); border: 1px dashed color-mix(in srgb, var(--ag) 35%, transparent); }
+.flow__step { display: inline-flex; align-items: center; gap: 6px; }
+.flow__pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; background: #fffdf7; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; line-height: 1.2; }
+.flow__pill img { width: 20px; height: 20px; object-fit: contain; }
+.flow__arrow { color: var(--ag); font-weight: 600; }
+.case__body { display: flex; flex-direction: column; gap: 14px; }
+.case__body > * { margin: 0; }
+.case__res { margin-top: 4px; }
+.case__res ul { list-style: disc; }
+.case__res ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.case__res li { padding-left: 2px; }
+.case__res li::marker { color: var(--ag); }
+.case__tools { font-size: 14px; color: var(--p-muted, #5e5544); margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--line); }
+.case__tools b { font-weight: 600; color: var(--p-ink, #2e2a22); }
 </style>
 </head>
 <body>
 <!-- type: software (AI: pracownicy AI wdrażani za klienta)
      deal: hero centred, nav nav-centre, close close-type, footer footer-statement, rhythm dark-band, buttons tonal,
-     mark: logo klienta (Z z trzech pasków) zamiast rozdanego ring; palette: kolory klienta (start.mjs brand: granat #0F2A4A,
-     błękit #2F6FED na jasnym #F4F6FA) zamiast rozdanego candy-on-black; type: Fraunces wszędzie (wytyczna klienta)
+     mark: logo klienta (Z z trzech pasków) zamiast rozdanego ring; palette: kolory klienta (start.mjs brand: granat #2E2A22,
+     błękit #A84E2B na jasnym #F4F6FA) zamiast rozdanego candy-on-black; type: Fraunces wszędzie (wytyczna klienta)
      zamiast rozdanego familjen; ground: sky (gradient-mesh w ramie hero); moments: liquid-type (#zasada), counter-rolls (#cennik) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Przejdź do treści</a>
-    <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#0F2A4A"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#2F6FED"/><rect x="8" y="22" width="18" height="5" fill="#1D9E75"/></svg>Załoga AI</a>
+    <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#2E2A22"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#A84E2B"/><rect x="8" y="22" width="18" height="5" fill="#4F7A55"/></svg>Załoga AI</a>
     <nav class="nav__links" aria-label="Główna">
       <div class="nav__item">
         <a class="nav__link" href="#pracownicy">Pracownicy <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -238,15 +269,15 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Dokumenty i prawo</p>
-              <a href="#pracownicy">Asystent księgowy<span>Faktury, koszty, terminy</span></a>
-              <a href="#pracownicy">Asystent prawny<span>Umowy, regulaminy, RODO</span></a>
-              <a href="#pracownicy">Kadry i finanse<span>Urlopy, umowy, płatności</span></a>
+              <a href="/pracownicy/asystent-ksiegowy/">Asystent księgowy<span>Faktury, koszty, terminy</span></a>
+              <a href="/pracownicy/asystent-prawny/">Asystent prawny<span>Umowy, regulaminy, RODO</span></a>
+              <a href="/pracownicy/kadry-i-finanse/">Kadry i finanse<span>Urlopy, umowy, płatności</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Klienci i sprzedaż</p>
-              <a href="#pracownicy">Asystent biura<span>Wiedza firmy, maile, spotkania</span></a>
-              <a href="#pracownicy">Specjalista marketingu<span>Posty, newslettery, plan treści</span></a>
-              <a href="#pracownicy">Asystent sprzedaży<span>Oferty, follow-upy, CRM</span></a>
+              <a href="/pracownicy/asystent-biura/">Asystent biura<span>Wiedza firmy, maile, spotkania</span></a>
+              <a href="/pracownicy/specjalista-marketingu/">Specjalista marketingu<span>Posty, newslettery, plan treści</span></a>
+              <a href="/pracownicy/asystent-sprzedazy/">Asystent sprzedaży<span>Oferty, follow-upy, CRM</span></a>
             </div>
             <div class="menu-col span-3 start-10">
               <p class="t-label">Na miarę</p>
@@ -256,7 +287,8 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#jak-to-dziala">Wdrożenie</a></div>
+      <div class="nav__item"><a class="nav__link" href="#jak-to-dziala">Jak to działa</a></div>
+      <div class="nav__item"><a class="nav__link" href="#wdrozenia">Przykłady</a></div>
       <div class="nav__item"><a class="nav__link" href="#cennik">Cena</a></div>
       <div class="nav__item"><a class="nav__link" href="#pytania">Pytania</a></div>
     </nav>
@@ -283,12 +315,12 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
           <div class="zw__bar"><span class="zw__dots"><i></i><i></i><i></i></span><span><b>Załoga AI</b> · Tablica zespołu</span><span class="sp"></span><span>6 z 6 przy biurkach</span></div>
           <div class="zw__body">
             <div class="zw__team">
-              <div class="zw__t is-on" style="--c:#1D9E75"><i><img src="assets/icons/ui-receipt-text.svg" alt=""></i><b>Asystent księgowy</b><time>9:41</time><span>teraz: czyta faktury z KSeF</span></div>
-              <div class="zw__t" style="--c:#3E5F8A"><i><img src="assets/icons/ui-scale.svg" alt=""></i><b>Asystent prawny</b><time>9:30</time><span>teraz: streszcza umowę najmu</span></div>
-              <div class="zw__t" style="--c:#D4537E"><i><img src="assets/icons/ui-megaphone.svg" alt=""></i><b>Specjalista marketingu</b><time>9:12</time><span>teraz: planuje posty na grudzień</span></div>
-              <div class="zw__t" style="--c:#0E8FA0"><i><img src="assets/icons/ui-building-2.svg" alt=""></i><b>Asystent biura</b><time>8:58</time><span>teraz: odpowiada klientowi</span></div>
-              <div class="zw__t" style="--c:#D98A12"><i><img src="assets/icons/ui-users.svg" alt=""></i><b>Kadry i finanse</b><time>8:40</time><span>teraz: liczy urlopy na styczeń</span></div>
-              <div class="zw__t" style="--c:#D85A30"><i><img src="assets/icons/ui-trending-up.svg" alt=""></i><b>Asystent sprzedaży</b><time>8:21</time><span>teraz: przygotowuje ofertę</span></div>
+              <div class="zw__t is-on" style="--c:#4F7A55"><i><img src="assets/icons/ui-receipt-text.svg" alt=""></i><b>Asystent księgowy</b><time>9:41</time><span>teraz: czyta faktury z KSeF</span></div>
+              <div class="zw__t" style="--c:#4A6180"><i><img src="assets/icons/ui-scale.svg" alt=""></i><b>Asystent prawny</b><time>9:30</time><span>teraz: streszcza umowę najmu</span></div>
+              <div class="zw__t" style="--c:#B5566E"><i><img src="assets/icons/ui-megaphone.svg" alt=""></i><b>Specjalista marketingu</b><time>9:12</time><span>teraz: planuje posty na grudzień</span></div>
+              <div class="zw__t" style="--c:#3D7F80"><i><img src="assets/icons/ui-building-2.svg" alt=""></i><b>Asystent biura</b><time>8:58</time><span>teraz: odpowiada klientowi</span></div>
+              <div class="zw__t" style="--c:#B9832B"><i><img src="assets/icons/ui-users.svg" alt=""></i><b>Kadry i finanse</b><time>8:40</time><span>teraz: liczy urlopy na styczeń</span></div>
+              <div class="zw__t" style="--c:#C2683D"><i><img src="assets/icons/ui-trending-up.svg" alt=""></i><b>Asystent sprzedaży</b><time>8:21</time><span>teraz: przygotowuje ofertę</span></div>
             </div>
             <div class="zw__chat" data-ly-steps="900">
               <div class="zw__msg zw__msg--me">Co czeka na zaksięgowanie?</div>
@@ -309,23 +341,23 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
           <h2 id="pracownicy-h">Sześciu pracowników AI. <span class="muted">Każdy ma swój kolor, zakres i godziny pracy.</span></h2>
         </div>
         <div class="grid">
-          <article class="card card--row span-4" style="--ag:#1D9E75">
+          <article class="card card--row span-4" style="--ag:#4F7A55">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-receipt-text.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Żadna faktura nie zginie.</p></div>
-            <h3>Asystent księgowy</h3>
+            <h3><a href="/pracownicy/asystent-ksiegowy/">Asystent księgowy</a></h3>
             <ul><li>Przepisuje faktury z PDF i KSeF do tabeli</li><li>Proponuje kategorie kosztów</li><li>Pilnuje terminów VAT, ZUS i JPK</li></ul>
             <p class="when">Codziennie rano: lista dokumentów do zaksięgowania.</p>
             <a class="link" href="#rozmowa" data-pick="ksiegowosc">Wybierz księgowego</a>
           </article>
-          <article class="card card--row span-4" style="--ag:#3E5F8A">
+          <article class="card card--row span-4" style="--ag:#4A6180">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-scale.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Najpierw czytam drobny druk.</p></div>
-            <h3>Asystent prawny</h3>
+            <h3><a href="/pracownicy/asystent-prawny/">Asystent prawny</a></h3>
             <ul><li>Streszcza umowy i wskazuje ryzykowne zapisy</li><li>Porównuje wersje dokumentów</li><li>Pisze projekty pism na Twoich szablonach</li></ul>
             <p class="when">Na żądanie: wynik w kilka minut, decyzja zawsze po stronie prawnika.</p>
             <a class="link" href="#rozmowa" data-pick="prawo">Wybierz asystenta prawnego</a>
           </article>
-          <article class="card card--row span-4" style="--ag:#D4537E">
+          <article class="card card--row span-4" style="--ag:#B5566E">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-megaphone.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Piszę Twoim głosem.</p></div>
-            <h3>Specjalista marketingu</h3>
+            <h3><a href="/pracownicy/specjalista-marketingu/">Specjalista marketingu</a></h3>
             <ul><li>Pisze posty na LinkedIn, Facebook i Instagram</li><li>Przygotowuje newslettery i artykuły</li><li>Układa miesięczny plan publikacji</li></ul>
             <p class="when">Co poniedziałek: plan treści na tydzień do akceptacji.</p>
             <a class="link" href="#rozmowa" data-pick="marketing">Wybierz marketingowca</a>
@@ -333,23 +365,23 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
         </div>
       </div>
       <div class="grid">
-        <article class="card card--row span-4" style="--ag:#0E8FA0">
+        <article class="card card--row span-4" style="--ag:#3D7F80">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-building-2.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Wiem, gdzie co leży.</p></div>
-          <h3>Asystent biura</h3>
+          <h3><a href="/pracownicy/asystent-biura/">Asystent biura</a></h3>
           <ul><li>Odpowiada na pytania o procedury i dokumenty</li><li>Obsługuje maile i czat na stronie</li><li>Umawia spotkania i spisuje zadania</li></ul>
           <p class="when">Cały czas: odpowiada w kilka sekund, także po godzinach.</p>
           <a class="link" href="#rozmowa" data-pick="biuro">Wybierz asystenta biura</a>
         </article>
-        <article class="card card--row span-4" style="--ag:#D98A12">
+        <article class="card card--row span-4" style="--ag:#B9832B">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-users.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Pamiętam o każdym terminie.</p></div>
-          <h3>Specjalista kadr i finansów</h3>
+          <h3><a href="/pracownicy/kadry-i-finanse/">Specjalista kadr i finansów</a></h3>
           <ul><li>Odpowiada na pytania o urlopy i Kodeks pracy</li><li>Przypomina o zaległych płatnościach</li><li>Pilnuje badań okresowych i szkoleń BHP</li></ul>
           <p class="when">Co tydzień: raport płatności i terminów kadrowych.</p>
           <a class="link" href="#rozmowa" data-pick="kadry">Wybierz kadry i finanse</a>
         </article>
-        <article class="card card--row span-4" style="--ag:#D85A30">
+        <article class="card card--row span-4" style="--ag:#C2683D">
             <div class="badge" role="img" aria-label="Identyfikator pracownika"><span class="badge__clip"></span><span class="badge__ico"><img src="assets/icons/ui-trending-up.svg" alt=""></span><p class="badge__motto" aria-hidden="true">Klient nie czeka.</p></div>
-          <h3>Asystent sprzedaży</h3>
+          <h3><a href="/pracownicy/asystent-sprzedazy/">Asystent sprzedaży</a></h3>
           <ul><li>Przygotowuje oferty z Twojego cennika</li><li>Pisze follow-upy po spotkaniach</li><li>Uzupełnia notatki w CRM</li></ul>
           <p class="when">Po każdym spotkaniu: notatka i propozycja kolejnego kroku.</p>
           <a class="link" href="#rozmowa" data-pick="sprzedaz">Wybierz asystenta sprzedaży</a>
@@ -601,6 +633,54 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
       </div>
     </div>
   </section>
+  <section class="section" id="wdrozenia" aria-labelledby="wdrozenia-h">
+    <div class="wrap stack-7">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="wdrozenia-h">Przykłady wdrożeń</h2>
+          <p>Trzy wdrożenia, które pokazują, jak pracownicy AI łączą się z narzędziami firmy. Nazwy klientów pomijamy na ich prośbę.</p>
+        </div>
+      </div>
+      <div class="cases">
+        <article class="case" style="--ag: #4A6180">
+          <figure class="case__img"><img src="https://images.unsplash.com/photo-1765969934461-2f945e5aacb8?w=900&q=72&auto=format&fit=crop" alt="Rząd starych książek na półce w ciepłym świetle" width="900" height="600" loading="lazy" decoding="async"><figcaption>Zdjęcie: <a href="https://unsplash.com/photos/wPCfwvdTdJs?utm_source=zaloga_ai&amp;utm_medium=referral" rel="noopener">Antony Hyson Seltran</a> / Unsplash</figcaption></figure>
+          <div class="case__body stack-4">
+            <span class="case__tag">Kancelaria prawna · Warszawa</span>
+            <h3>Asystent prawny, który zna wszystkie sprawy kancelarii</h3>
+            <p>Pracownik AI ma dostęp do archiwum spraw (zamkniętych i bieżących), uporządkowanych według klientów, do kodeksów i do bieżących zmian w prawie. Prawnik pyta zwykłym językiem i dostaje odpowiedź ze wskazaniem dokumentu źródłowego.</p>
+            <ol class="flow" aria-label="Przepływ pracy"><li class="flow__step"><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iNSIgeD0iMiIgeT0iMyIgcng9IjEiLz48cGF0aCBkPSJNNCA4djExYTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY4bS0xMCA0aDQiLz48L2c+PC9zdmc+" alt="" width="22" height="22" loading="lazy"><span>Archiwum spraw</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTIgM3YxOG03LTEzbDMgOGE1IDUgMCAwIDEtNiAwelY3Ii8+PHBhdGggZD0iTTMgN2gxYTE3IDE3IDAgMCAwIDgtMmExNyAxNyAwIDAgMCA4IDJoMU01IDhsMyA4YTUgNSAwIDAgMS02IDB6VjdtMiAxNGgxMCIvPjwvZz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Kodeksy</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTUgMThoLTVtOC00aC04bS02IDhoMTZhMiAyIDAgMCAwIDItMlY0YTIgMiAwIDAgMC0yLTJIOGEyIDIgMCAwIDAtMiAydjE2YTIgMiAwIDAgMS00IDB2LTlhMiAyIDAgMCAxIDItMmgyIi8+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iNCIgeD0iMTAiIHk9IjYiIHJ4PSIxIi8+PC9nPjwvc3ZnPg==" alt="" width="22" height="22" loading="lazy"><span>Zmiany w prawie</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTIgOFY0SDgiLz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTIiIHg9IjQiIHk9IjgiIHJ4PSIyIi8+PHBhdGggZD0iTTIgMTRoMm0xNiAwaDJtLTctMXYybS02LTJ2MiIvPjwvZz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Asystent prawny</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNNiAyMmEyIDIgMCAwIDEtMi0yVjRhMiAyIDAgMCAxIDItMmg4YTIuNCAyLjQgMCAwIDEgMS43MDQuNzA2bDMuNTg4IDMuNTg4QTIuNCAyLjQgMCAwIDEgMjAgOHYxMmEyIDIgMCAwIDEtMiAyeiIvPjxwYXRoIGQ9Ik0xNCAydjVhMSAxIDAgMCAwIDEgMWg1Ii8+PGNpcmNsZSBjeD0iMTEuNSIgY3k9IjE0LjUiIHI9IjIuNSIvPjxwYXRoIGQ9Ik0xMy4zIDE2LjNMMTUgMTgiLz48L2c+PC9zdmc+" alt="" width="22" height="22" loading="lazy"><span>Odpowiedź ze źródłem</span></span></li></ol>
+            <div class="case__res"><h4>Co się zmieniło</h4><ul><li>Szukanie w starych sprawach zajmuje chwilę, a nie pół dnia.</li><li>Każda odpowiedź wskazuje dokument, z którego pochodzi.</li><li>Nowe przepisy trafiają do bazy bez ręcznego pilnowania.</li></ul></div>
+            <!-- Miejsce na liczby z wdrożenia (np. zaoszczędzone godziny w miesiącu), gdy klient je potwierdzi -->
+            <p class="case__tools"><b>Połączone narzędzia:</b> Archiwum dokumentów, baza kodeksów, serwisy z aktualnościami prawnymi</p>
+          </div>
+        </article>
+        <article class="case" style="--ag: #3D7F80">
+          <figure class="case__img"><img src="https://images.unsplash.com/photo-1587902673915-631e5ba4488f?w=900&q=72&auto=format&fit=crop" alt="Laptop na drewnianym stole" width="900" height="600" loading="lazy" decoding="async"><figcaption>Zdjęcie: <a href="https://unsplash.com/photos/s7IIk_2dA7g?utm_source=zaloga_ai&amp;utm_medium=referral" rel="noopener">Clay Banks</a> / Unsplash</figcaption></figure>
+          <div class="case__body stack-4">
+            <span class="case__tag">Firma usługowa · Polska</span>
+            <h3>Automatyzacja, która łączy wszystkie narzędzia firmy</h3>
+            <p>Zbudowaliśmy w n8n przepływy, które przenoszą dane między pocztą, kalendarzem, arkuszami i komunikatorem. Pracownik AI czyta przychodzące wiadomości, rozpoznaje sprawę i uruchamia właściwy przepływ.</p>
+            <ol class="flow" aria-label="Przepływ pracy"><li class="flow__step"><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjA0IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjIwNCI+PGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMTY1IiB4Mj0iMTY1IiB5MT0iNDQiIHkyPSIxNjYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzYwZDY3MyI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuMTciIHN0b3AtY29sb3I9IiM0MmM4NjgiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM5IiBzdG9wLWNvbG9yPSIjMGViYzVmIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC42MiIgc3RvcC1jb2xvcj0iIzAwYTliYiI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuODYiIHN0b3AtY29sb3I9IiMzYzkwZmYiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzE4NmZmIj48L3N0b3A+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSI4IiB4Mj0iMTg0IiB5MT0iNDYuMTMiIHkyPSI0Ni4xMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuMDgiIHN0b3AtY29sb3I9IiNmZjYzYTAiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjMiIHN0b3AtY29sb3I9IiNmYzQxM2QiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmYzQxM2QiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjY1IiBzdG9wLWNvbG9yPSIjZmM0MTNkIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iI2ZjNWMzMCI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuODYiIHN0b3AtY29sb3I9IiNmZWIxMGMiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjkxIiBzdG9wLWNvbG9yPSIjZmVjNzAwIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC45NiIgc3RvcC1jb2xvcj0iI2ZmZGIwZiI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjQ1NDU0MiwgMCwgMCwgMS40NTQ1NDIsIC0xMS42MzYwNjMsIC0zNy44MTc2OTYpIj4KICAgICAgPHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTE0NiA0NGgzOHYxMTBjMCA2LjYyNy01LjM3MyAxMi0xMiAxMmgtMjBhNiA2IDAgMCAxLTYtNnoiPjwvcGF0aD4KICAgICAgPHBhdGggZmlsbD0iI2ZjNDEzZCIgZD0iTTQ2IDQ0SDh2MTEwYzAgNi42MjcgNS4zNzMgMTIgMTIgMTJoMjBhNiA2IDAgMCAwIDYtNnoiPjwvcGF0aD4KICAgICAgPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTM5LjIyNiAzMC40NTZjLTguMDMzLTYuNzUyLTIwLjAxOC01LjcxNC0yNi43NyAyLjMxOS02Ljc1MiA4LjAzMi01LjcxNCAyMC4wMTcgMi4zMTkgMjYuNzdsNzYuMDc4IDYzLjk0OWE4IDggMCAwIDAgMTAuMjk1IDBsNzYuMDc4LTYzLjk1YzguMDMyLTYuNzUyIDkuMDctMTguNzM3IDIuMzE4LTI2Ljc3LTYuNzUyLTguMDMyLTE4LjczNy05LjA3LTI2Ljc2OS0yLjMxOEw5NiA3OC4xOHoiPjwvcGF0aD4KICAgIDwvZz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Poczta</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMTM1IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjEzNSI+PGc+CiAgICAgICAgPHBhdGggZD0iTTIyOS4wNTI2MzIsNTMuODk0NzM2OCBDMjE2LjQ5Niw1My44OTQ3MzY4IDIwNS45NDYxMDUsNDUuMzA2Nzc4OSAyMDIuOTU0MTA1LDMzLjY4NDIxMDUgTDE3Mi4wNjgyMTEsMzMuNjg0MjEwNSBDMTY1LjQ4MjEwNSwzMy42ODQyMTA1IDE1OS44NjEwNTMsMzguNDQ1OTc4OSAxNTguNzc4MTA1LDQ0Ljk0MjgyMTEgTDE1Ny42NzA3MzcsNTEuNTg4MDQyMSBDMTU2LjYxODk0Nyw1Ny44OTczNDc0IDE1My40MjczNjgsNjMuMzg4NDYzMiAxNDguOTEzNjg0LDY3LjM2ODQyMTEgQzE1My40MjczNjgsNzEuMzQ4Mzc4OSAxNTYuNjE4OTQ3LDc2LjgzOTQ5NDcgMTU3LjY3MDczNyw4My4xNDg4IEwxNTguNzc4MTA1LDg5Ljc5MzY4NDIgQzE1OS44NjEwNTMsOTYuMjkwNTI2MyAxNjUuNDgyMTA1LDEwMS4wNTI2MzIgMTcyLjA2ODIxMSwxMDEuMDUyNjMyIEwxNzYuMDA2NzM3LDEwMS4wNTI2MzIgQzE3OC45OTg3MzcsODkuNDI5ODk0NyAxODkuNTQ4NjMyLDgwLjg0MjEwNTMgMjAyLjEwNTI2Myw4MC44NDIxMDUzIEMyMTYuOTg3Nzg5LDgwLjg0MjEwNTMgMjI5LjA1MjYzMiw5Mi45MDY5NDc0IDIyOS4wNTI2MzIsMTA3Ljc4OTQ3NCBDMjI5LjA1MjYzMiwxMjIuNjcyIDIxNi45ODc3ODksMTM0LjczNjg0MiAyMDIuMTA1MjYzLDEzNC43MzY4NDIgQzE4OS41NDg2MzIsMTM0LjczNjg0MiAxNzguOTk3ODk1LDEyNi4xNDkwNTMgMTc2LjAwNjczNywxMTQuNTI2MzE2IEwxNzIuMDY4MjExLDExNC41MjYzMTYgQzE1OC44OTUxNTgsMTE0LjUyNjMxNiAxNDcuNjUzMDUzLDEwNS4wMDI5NDcgMTQ1LjQ4NzE1OCw5Mi4wMDkyNjMyIEwxNDQuMzc5Nzg5LDg1LjM2NDIxMDUgQzE0My4yOTY4NDIsNzguODY3MDMxNiAxMzcuNjc1Nzg5LDc0LjEwNTI2MzIgMTMxLjA4OTY4NCw3NC4xMDUyNjMyIEwxMjAuNDE0MzE2LDc0LjEwNTI2MzIgQzExNy40MjMxNTgsODUuNzI4IDEwNi44NzI0MjEsOTQuMzE1Nzg5NSA5NC4zMTU3ODk1LDk0LjMxNTc4OTUgQzgxLjc1OTQxMDUsOTQuMzE1Nzg5NSA3MS4yMDg4NDIxLDg1LjcyOCA2OC4yMTczNDc0LDc0LjEwNTI2MzIgTDUzLjA0NTgxMDUsNzQuMTA1MjYzMiBDNTAuMDU0MzE1OCw4NS43MjggMzkuNTAzNzQ3NCw5NC4zMTU3ODk1IDI2Ljk0NzM2ODQsOTQuMzE1Nzg5NSBDMTIuMDY0NzU3OSw5NC4zMTU3ODk1IDAsODIuMjUxMDMxNiAwLDY3LjM2ODQyMTEgQzAsNTIuNDg1ODEwNSAxMi4wNjQ3NTc5LDQwLjQyMTA1MjYgMjYuOTQ3MzY4NCw0MC40MjEwNTI2IEMzOS41MDM3NDc0LDQwLjQyMTA1MjYgNTAuMDU0MzE1OCw0OS4wMDkwMTA1IDUzLjA0NTgxMDUsNjAuNjMxNTc4OSBMNjguMjE3MzQ3NCw2MC42MzE1Nzg5IEM3MS4yMDg4NDIxLDQ5LjAwOTAxMDUgODEuNzU5NDEwNSw0MC40MjEwNTI2IDk0LjMxNTc4OTUsNDAuNDIxMDUyNiBDMTA2Ljg3MjQyMSw0MC40MjEwNTI2IDExNy40MjMxNTgsNDkuMDA5MDEwNSAxMjAuNDE0MzE2LDYwLjYzMTU3ODkgTDEzMS4wODk2ODQsNjAuNjMxNTc4OSBDMTM3LjY3NTc4OSw2MC42MzE1Nzg5IDE0My4yOTY4NDIsNTUuODY5ODEwNSAxNDQuMzc5Nzg5LDQ5LjM3Mjk2ODQgTDE0NS40ODcxNTgsNDIuNzI3NzQ3NCBDMTQ3LjY1MzA1MywyOS43MzQwNjMyIDE1OC44OTUxNTgsMjAuMjEwNTI2MyAxNzIuMDY4MjExLDIwLjIxMDUyNjMgTDIwMi45NTQxMDUsMjAuMjEwNTI2MyBDMjA1Ljk0NTI2Myw4LjU4Nzk1Nzg5IDIxNi40OTYsMCAyMjkuMDUyNjMyLDAgQzI0My45MzUxNTgsMCAyNTYsMTIuMDY0NzU3OSAyNTYsMjYuOTQ3MzY4NCBDMjU2LDQxLjgyOTk3ODkgMjQzLjkzNTE1OCw1My44OTQ3MzY4IDIyOS4wNTI2MzIsNTMuODk0NzM2OCBaIE0yMjkuMDUyNjMyLDQwLjQyMTA1MjYgQzIzNi40OTQzMTYsNDAuNDIxMDUyNiAyNDIuNTI2MzE2LDM0LjM4ODcxNTggMjQyLjUyNjMxNiwyNi45NDczNjg0IEMyNDIuNTI2MzE2LDE5LjUwNjAyMTEgMjM2LjQ5NDMxNiwxMy40NzM2ODQyIDIyOS4wNTI2MzIsMTMuNDczNjg0MiBDMjIxLjYxMDk0NywxMy40NzM2ODQyIDIxNS41Nzg5NDcsMTkuNTA2MDIxMSAyMTUuNTc4OTQ3LDI2Ljk0NzM2ODQgQzIxNS41Nzg5NDcsMzQuMzg4NzE1OCAyMjEuNjEwOTQ3LDQwLjQyMTA1MjYgMjI5LjA1MjYzMiw0MC40MjEwNTI2IFogTTI2Ljk0NzM2ODQsODAuODQyMTA1MyBDMzQuMzg4NzE1OCw4MC44NDIxMDUzIDQwLjQyMTA1MjYsNzQuODA5NzY4NCA0MC40MjEwNTI2LDY3LjM2ODQyMTEgQzQwLjQyMTA1MjYsNTkuOTI3MDczNyAzNC4zODg3MTU4LDUzLjg5NDczNjggMjYuOTQ3MzY4NCw1My44OTQ3MzY4IEMxOS41MDYwMjExLDUzLjg5NDczNjggMTMuNDczNjg0Miw1OS45MjcwNzM3IDEzLjQ3MzY4NDIsNjcuMzY4NDIxMSBDMTMuNDczNjg0Miw3NC44MDk3Njg0IDE5LjUwNjAyMTEsODAuODQyMTA1MyAyNi45NDczNjg0LDgwLjg0MjEwNTMgWiBNMTA3Ljc4OTQ3NCw2Ny4zNjg0MjExIEMxMDcuNzg5NDc0LDc0LjgwOTc2ODQgMTAxLjc1NzQ3NCw4MC44NDIxMDUzIDk0LjMxNTc4OTUsODAuODQyMTA1MyBDODYuODc0MTA1Myw4MC44NDIxMDUzIDgwLjg0MjEwNTMsNzQuODA5NzY4NCA4MC44NDIxMDUzLDY3LjM2ODQyMTEgQzgwLjg0MjEwNTMsNTkuOTI3MDczNyA4Ni44NzQxMDUzLDUzLjg5NDczNjggOTQuMzE1Nzg5NSw1My44OTQ3MzY4IEMxMDEuNzU3NDc0LDUzLjg5NDczNjggMTA3Ljc4OTQ3NCw1OS45MjcwNzM3IDEwNy43ODk0NzQsNjcuMzY4NDIxMSBaIE0yMTUuNTc4OTQ3LDEwNy43ODk0NzQgQzIxNS41Nzg5NDcsMTE1LjIzMTE1OCAyMDkuNTQ2OTQ3LDEyMS4yNjMxNTggMjAyLjEwNTI2MywxMjEuMjYzMTU4IEMxOTQuNjYzNTc5LDEyMS4yNjMxNTggMTg4LjYzMTU3OSwxMTUuMjMxMTU4IDE4OC42MzE1NzksMTA3Ljc4OTQ3NCBDMTg4LjYzMTU3OSwxMDAuMzQ3Nzg5IDE5NC42NjM1NzksOTQuMzE1Nzg5NSAyMDIuMTA1MjYzLDk0LjMxNTc4OTUgQzIwOS41NDY5NDcsOTQuMzE1Nzg5NSAyMTUuNTc4OTQ3LDEwMC4zNDc3ODkgMjE1LjU3ODk0NywxMDcuNzg5NDc0IFoiIGZpbGw9IiNFQTRCNzEiPjwvcGF0aD4KICAgIDwvZz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>n8n</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIuNzkzIC0wLjQ4IDE4LjQxNSAyNC45NiIgd2lkdGg9IjE4LjQxIiBoZWlnaHQ9IjI0Ljk2IiBmaWxsPSIjMzRBODUzIj48cGF0aCBkPSJNMTEuMzE4IDEyLjU0NUg3Ljkxdi0xLjkwOWgzLjQxdjEuOTF6TTE0LjcyOCAwdjZoNmwtNi02em0xLjM2MyAxMC42MzZoLTMuNDF2MS45MWgzLjQxdi0xLjkxem0wIDMuMjczaC0zLjQxdjEuOTFoMy40MXYtMS45MXpNMjAuNzI3IDYuNXYxNS44NjRjMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZINC45MDlhMS42MzYgMS42MzYgMCAwIDEtMS42MzYtMS42MzZWMS42MzZDMy4yNzMuNzMyIDQuMDA1IDAgNC45MDkgMGg5LjMxOHY2LjVoNi41em0tMy4yNzMgMi43NzNINi41NDV2Ny45MDloMTAuOTF2LTcuOTF6bS02LjEzNiA0LjYzNkg3LjkxdjEuOTFoMy40MXYtMS45MXoiLz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Arkusze</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjc1IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI3NSI+PGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iODMiIHgyPSI4MyIgeTE9Ijc2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNGZhMGZmIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMTg2ZmYiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZCIgeDE9Ijg5LjA2IiB4Mj0iODkuMDYiIHkxPSIyMS43NSIgeTI9Ijk2LjM5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYTlhOGZmIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuOCIgc3RvcC1jb2xvcj0iIzNjOTBmZiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGZpbHRlciBpZD0iZSIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIxMTIiIHg9IjIwIiB5PSItNCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICAgICAgPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KICAgICAgICAgIDxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgogICAgICAgICAgPGZlR2F1c3NpYW5CbHVyIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8zNzMzMF83NjczIiBzdGREZXZpYXRpb249IjYiLz4KICAgICAgICA8L2ZpbHRlcj4KICAgIDwvZGVmcz4KICA8bWFzayBpZD0iYSIgd2lkdGg9IjE1NCIgaGVpZ2h0PSIxNTIiIHg9IjE5IiB5PSIyMCIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgc3R5bGU9Im1hc2stdHlwZTphbHBoYSI+CiAgICA8cGF0aCBmaWxsPSIjM2M5MGZmIiBkPSJNMTkuODY3IDQ5LjM5MkMxNy44MTggMzMuODIgMjkuOTQgMjAgNDUuNjQ1IDIwaDEwMC43MWMxNS43MDYgMCAyNy44MjcgMTMuODIgMjUuNzc4IDI5LjM5MkwxNjYgOTZsNi4xMzMgNDYuNjA4QzE3NC4xODIgMTU4LjE4IDE2Mi4wNjEgMTcyIDE0Ni4zNTUgMTcySDQ1LjY0NWMtMTUuNzA2IDAtMjcuODI3LTEzLjgyLTI1Ljc3OC0yOS4zOTJMMjYgOTZ6Ij48L3BhdGg+CiAgPC9tYXNrPgogIDxtYXNrIGlkPSJjIiB3aWR0aD0iMTU0IiBoZWlnaHQ9IjE1MiIgeD0iMTkiIHk9IjIwIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmFscGhhIj4KICAgIDxwYXRoIGZpbGw9IiMzMTg2ZmYiIGQ9Ik0xOS44NjcgNDkuMzkyQzE3LjgxOCAzMy44MiAyOS45NCAyMCA0NS42NDUgMjBoMTAwLjcxYzE1LjcwNiAwIDI3LjgyNyAxMy44MiAyNS43NzggMjkuMzkyTDE2NiA5Nmw2LjEzMyA0Ni42MDhDMTc0LjE4MiAxNTguMTggMTYyLjA2MSAxNzIgMTQ2LjM1NSAxNzJINDUuNjQ1Yy0xNS43MDYgMC0yNy44MjctMTMuODItMjUuNzc4LTI5LjM5MkwyNiA5NnoiPjwvcGF0aD4KICA8L21hc2s+CiAgPGc+CiAgICA8cGF0aCBmaWxsPSIjYmJlMmZmIiBkPSJNIDIwLjgyNCA0OC4wNzggQyAyMC44MjQgMjEuNDM3IDQyLjQyIC0wLjE2MSA2OS4wNjIgLTAuMTYxIEwgMTg2Ljk3OSAtMC4xNjEgQyAyMTMuNjIgLTAuMTYxIDIzNS4yMTcgMjEuNDM3IDIzNS4yMTcgNDguMDc4IEwgMjM1LjIxNyA5OC45OTYgQyAyMzUuMjE3IDEyNS42MzcgMjEzLjYyIDE0Ny4yMzUgMTg2Ljk3OSAxNDcuMjM1IEwgNjkuMDYyIDE0Ny4yMzUgQyA0Mi40MiAxNDcuMjM1IDIwLjgyNCAxMjUuNjM3IDIwLjgyNCA5OC45OTYgTCAyMC44MjQgNDguMDc4IFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiMzYzkwZmYiIGQ9Ik0gMC41MDIgNjkuMTY5IEMgLTIuOTMgNDMuMDg3IDE3LjM3MyAxOS45MzkgNDMuNjc5IDE5LjkzOSBMIDIxMi4zNjIgMTkuOTM5IEMgMjM4LjY2OCAxOS45MzkgMjU4Ljk3MSA0My4wODcgMjU1LjU0IDY5LjE2OSBMIDI0NS4yNjcgMTQ3LjIzNSBMIDI1NS41NCAyMjUuMzAxIEMgMjU4Ljk3MSAyNTEuMzgzIDIzOC42NjggMjc0LjUzMSAyMTIuMzYyIDI3NC41MzEgTCA0My42NzkgMjc0LjUzMSBDIDE3LjM3MiAyNzQuNTMxIC0yLjkzIDI1MS4zODMgMC41MDIgMjI1LjMwMSBMIDEwLjc3NCAxNDcuMjM1IEwgMC41MDIgNjkuMTY5IFoiPjwvcGF0aD4KICAgIDxnIG1hc2s9InVybCgjYSkiIHRyYW5zZm9ybT0ibWF0cml4KDEuNjc0OTQ3LCAwLCAwLCAxLjY3NDk0NywgLTMyLjc3NTE1NCwgLTEzLjU1OTMzNSkiID4KICAgICAgPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTAgMGgxNjZ2NzZIMHoiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDEzIDE3MikiPjwvcGF0aD4KICAgIDwvZz4KICAgIDxnIG1hc2s9InVybCgjYykiIHRyYW5zZm9ybT0ibWF0cml4KDEuNjc0OTQ3LCAwLCAwLCAxLjY3NDk0NywgLTMyLjc3NTE1NCwgLTEzLjU1OTMzNSkiID4KICAgICAgPHBhdGggZmlsbD0idXJsKCNkKSIgZD0iTTMyIDI3LjJDMzIgMTYuNTk2IDQwLjU5NiA4IDUxLjIgOGg4OS42YzEwLjYwNCAwIDE5LjIgOC41OTYgMTkuMiAxOS4yVjk2SDMyeiIgZmlsdGVyPSJ1cmwoI2UpIj48L3BhdGg+CiAgICA8L2c+CiAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNIDkzLjQzOCAyMDkuNzcgQyA4Ni40MjMgMjA5Ljc3IDgwLjQwOCAyMDguNjMgNzUuMzg3IDIwNi4zNDkgQyA3MC4zNjkgMjA0LjA2NyA2Ni4xMTkgMjAxLjAxNyA2Mi42NDEgMTk3LjE5NiBDIDU5LjIxOSAxOTMuMzE2IDU2Ljc5NSAxODkuNTI0IDU1LjM2OCAxODUuODE3IEMgNTMuOTQzIDE4Mi4xMTIgNTMuMzczIDE3OS44NTkgNTMuNjU3IDE3OS4wNTkgQyA1My45NjkgMTc4LjIzOCA1NC41ODEgMTc3LjU2NCA1NS4zNjggMTc3LjE3NyBMIDY0Ljg2NSAxNzMuNDEyIEMgNjUuNjYyIDE3My4wMTMgNjYuNDYxIDE3Mi45NTcgNjcuMjYgMTczLjI0MiBDIDY4LjA1NyAxNzMuNDY5IDY4Ljk5OCAxNzQuNzggNzAuMDgyIDE3Ny4xNzcgQyA3MS4yMjUgMTc5LjU3MSA3Mi44MjEgMTgyLjExIDc0Ljg3MiAxODQuNzkgQyA3Ni45MjYgMTg3LjM2OSA3OS40OSAxODkuNDkzIDgyLjQwMSAxOTEuMDM1IEMgODUuMzEzIDE5Mi41MTkgODguOTA2IDE5My4yNiA5My4xOCAxOTMuMjYgQyAxMDAuMDgxIDE5My4yNiAxMDUuNTU2IDE5MS4yNjQgMTA5LjYwNiAxODcuMjcgQyAxMTMuNzEzIDE4My4yNzkgMTE1Ljc2NiAxNzguMjA1IDExNS43NjYgMTcyLjA0NCBDIDExNS43NjYgMTY1LjM3IDExMy41OTggMTYwLjIzOSAxMDkuMjYzIDE1Ni42NDQgQyAxMDQuOTMgMTUyLjk5NCA5OS4xOTggMTUxLjE2OCA5Mi4wNjggMTUxLjE2OCBMIDgzLjA4NyAxNTEuMTY4IEMgODIuMjYyIDE1MS4xODQgODEuNDY0IDE1MC44NzggODAuODYyIDE1MC4zMTUgQyA4MC4yOTMgMTQ5LjY4OCA4MC4wMDkgMTQ4Ljk3NSA4MC4wMDcgMTQ4LjE3NiBMIDgwLjAwNyAxMzkuMDIzIEMgODAuMDA3IDEzOC4xNjcgODAuMjkxIDEzNy40NTQgODAuODYxIDEzNi44ODMgQyA4MS40NDIgMTM2LjI3OCA4Mi4yNDggMTM1LjkzOCA4My4wODcgMTM1Ljk0MyBMIDkwLjg3IDEzNS45NDMgQyA5Ny4yNTkgMTM1Ljk0MyAxMDIuMzkyIDEzNC4yMDQgMTA2LjI3IDEzMC43MjMgQyAxMTAuMTQ5IDEyNy4yNDQgMTEyLjA4NiAxMjIuNzM5IDExMi4wODYgMTE3LjIwNiBDIDExMi4wODYgMTExLjczMiAxMTAuMzQ5IDEwNy4zMTQgMTA2Ljg2OCAxMDMuOTQ4IEMgMTAzLjM4OSAxMDAuNTgzIDk4LjU5OCA5OC44OTkgOTIuNDk3IDk4Ljg5OSBDIDg5LjA3NCA5OC44OTkgODYuMTA4IDk5LjQ3MSA4My41OTkgMTAwLjYxMSBDIDgxLjExOSAxMDEuNzMyIDc4LjkwMiAxMDMuMzYzIDc3LjA5NyAxMDUuNDAyIEMgNzUuMzE2IDEwNy4zNDUgNzMuNzM3IDEwOS40NjUgNzIuMzkyIDExMS43MzIgQyA3MS4wODMgMTEzLjkgNzAuMDI3IDExNS4wOTcgNjkuMjI3IDExNS4zMjUgQyA2OC40MyAxMTUuNDk2IDY3LjY2MSAxMTUuMzUzIDY2LjkxNyAxMTQuODk5IEwgNTcuOTM0IDExMC41MzUgQyA1Ny4xOTQgMTEwLjEzNiA1Ni43MDkgMTA5LjUwOCA1Ni40OCAxMDguNjUzIEMgNTYuMjUyIDEwNy43OTcgNTYuOTM3IDEwNS44MDEgNTguNTM1IDEwMi42NjQgQyA2MC4xODggOTkuNDcyIDYyLjY5NyA5Ni4yMjEgNjYuMDYxIDkyLjkxMiBDIDY5LjQzOCA4OS41NzUgNzMuNDU0IDg2Ljk1NSA3Ny44NjggODUuMjEyIEMgODIuMzczIDgzLjM4NSA4Ny42MjEgODIuNDc0IDkzLjYwOSA4Mi40NzQgQyAxMDQuNzMgODIuNDc0IDExMy41NDEgODUuNDEyIDEyMC4wNDMgOTEuMjg0IEMgMTI2LjU0NCA5Ny4xMDQgMTI5Ljc5NiAxMDQuODAzIDEyOS43OTYgMTE0LjM4MyBDIDEyOS43OTYgMTIxLjAwMSAxMjguMiAxMjYuNzMxIDEyNS4wMDYgMTMxLjU3OSBDIDEyMS44NjkgMTM2LjQyNiAxMTcuNDIgMTM5Ljg0OCAxMTEuNjU5IDE0MS44NDcgTCAxMTEuNjU5IDE0Mi4xODggQyAxMTguNjE3IDE0NC4yNDEgMTI0LjA5MyAxNDguMDA1IDEyOC4wODQgMTUzLjQ3OSBDIDEzMi4xMzQgMTU4LjkgMTM0LjE1OSAxNjUuMzcgMTM0LjE1OCAxNzIuODk4IEMgMTM0LjE1OCAxODMuNjc3IDEzMC4zOTQgMTkyLjUxOSAxMjIuODY1IDE5OS40MiBDIDExNS4zMzkgMjA2LjMyIDEwNS41MjkgMjA5Ljc3IDkzLjQzNiAyMDkuNzcgTCA5My40MzggMjA5Ljc3IFogTSAxNzkuMjc5IDIwNy44MDMgQyAxNzguMzExIDIwNy44MDMgMTc3LjQ1NiAyMDcuNDMyIDE3Ni43MTIgMjA2LjY5MSBDIDE3Ni4wMzggMjA1Ljk3NiAxNzUuNjcgMjA1LjAyNCAxNzUuNjg2IDIwNC4wMzkgTCAxNzUuNjg2IDEwOC45MDggTCAxNTYuNDM3IDEyMi43NjcgQyAxNTUuNzUzIDEyMy4yODEgMTU0Ljk1NCAxMjMuNDUyIDE1NC4wNDEgMTIzLjI4MSBDIDE1My4yMTggMTIzLjEzIDE1Mi40ODUgMTIyLjY3MSAxNTEuOTg5IDEyMS45OTggTCAxNDYuNDI4IDExNC4xMjcgQyAxNDUuOTI3IDExMy40MzUgMTQ1LjcxMyAxMTIuNTc3IDE0NS44MjggMTExLjczIEMgMTQ1Ljk5OSAxMTAuODIgMTQ2LjQ1NyAxMTAuMTA4IDE0Ny4xOTcgMTA5LjU5NCBMIDE4MS4zMyA4NS4yMTIgQyAxODEuNjE3IDg0Ljk4NCAxODEuOTMgODQuODEyIDE4Mi4yNzIgODQuNjk4IEMgMTgyLjYxNiA4NC41MjggMTgzLjAxNCA4NC40NDIgMTgzLjQ2OSA4NC40NDIgTCAxOTAuNjU3IDg0LjQ0MiBDIDE5MS42MjcgODQuNDQyIDE5Mi4zOTcgODQuNzg2IDE5Mi45NjcgODUuNDY5IEMgMTkzLjU5NSA4Ni4wOTYgMTkzLjkwOCA4Ni44OTMgMTkzLjkwOCA4Ny44NjUgTCAxOTMuOTA4IDIwNC4wMzkgQyAxOTMuOTA4IDIwNS4wNjcgMTkzLjUzOCAyMDUuOTUxIDE5Mi43OTYgMjA2LjY5MSBDIDE5Mi4xNDQgMjA3LjQxOSAxOTEuMjA2IDIwNy44MjQgMTkwLjIyOCAyMDcuODAzIEwgMTc5LjI3OSAyMDcuODAzIFoiPjwvcGF0aD4KICA8L2c+PC9zdmc+" alt="" width="22" height="22" loading="lazy"><span>Kalendarz</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+PGc+CgkJCQk8cGF0aCBkPSJNNTMuODQxMjY5OCwxNjEuMzIwNjM1IEM1My44NDEyNjk4LDE3Ni4xNTIzODEgNDEuODUzOTY4MywxODguMTM5NjgzIDI3LjAyMjIyMjIsMTg4LjEzOTY4MyBDMTIuMTkwNDc2MiwxODguMTM5NjgzIDAuMjAzMTc0NjAzLDE3Ni4xNTIzODEgMC4yMDMxNzQ2MDMsMTYxLjMyMDYzNSBDMC4yMDMxNzQ2MDMsMTQ2LjQ4ODg4OSAxMi4xOTA0NzYyLDEzNC41MDE1ODcgMjcuMDIyMjIyMiwxMzQuNTAxNTg3IEw1My44NDEyNjk4LDEzNC41MDE1ODcgTDUzLjg0MTI2OTgsMTYxLjMyMDYzNSBaIE02Ny4yNTA3OTM3LDE2MS4zMjA2MzUgQzY3LjI1MDc5MzcsMTQ2LjQ4ODg4OSA3OS4yMzgwOTUyLDEzNC41MDE1ODcgOTQuMDY5ODQxMywxMzQuNTAxNTg3IEMxMDguOTAxNTg3LDEzNC41MDE1ODcgMTIwLjg4ODg4OSwxNDYuNDg4ODg5IDEyMC44ODg4ODksMTYxLjMyMDYzNSBMMTIwLjg4ODg4OSwyMjguMzY4MjU0IEMxMjAuODg4ODg5LDI0My4yIDEwOC45MDE1ODcsMjU1LjE4NzMwMiA5NC4wNjk4NDEzLDI1NS4xODczMDIgQzc5LjIzODA5NTIsMjU1LjE4NzMwMiA2Ny4yNTA3OTM3LDI0My4yIDY3LjI1MDc5MzcsMjI4LjM2ODI1NCBMNjcuMjUwNzkzNywxNjEuMzIwNjM1IFoiIGZpbGw9IiNFMDFFNUEiPjwvcGF0aD4KCQkJCTxwYXRoIGQ9Ik05NC4wNjk4NDEzLDUzLjYzODA5NTIgQzc5LjIzODA5NTIsNTMuNjM4MDk1MiA2Ny4yNTA3OTM3LDQxLjY1MDc5MzcgNjcuMjUwNzkzNywyNi44MTkwNDc2IEM2Ny4yNTA3OTM3LDExLjk4NzMwMTYgNzkuMjM4MDk1MiwtNy4xMDU0MjczNmUtMTUgOTQuMDY5ODQxMywtNy4xMDU0MjczNmUtMTUgQzEwOC45MDE1ODcsLTcuMTA1NDI3MzZlLTE1IDEyMC44ODg4ODksMTEuOTg3MzAxNiAxMjAuODg4ODg5LDI2LjgxOTA0NzYgTDEyMC44ODg4ODksNTMuNjM4MDk1MiBMOTQuMDY5ODQxMyw1My42MzgwOTUyIFogTTk0LjA2OTg0MTMsNjcuMjUwNzkzNyBDMTA4LjkwMTU4Nyw2Ny4yNTA3OTM3IDEyMC44ODg4ODksNzkuMjM4MDk1MiAxMjAuODg4ODg5LDk0LjA2OTg0MTMgQzEyMC44ODg4ODksMTA4LjkwMTU4NyAxMDguOTAxNTg3LDEyMC44ODg4ODkgOTQuMDY5ODQxMywxMjAuODg4ODg5IEwyNi44MTkwNDc2LDEyMC44ODg4ODkgQzExLjk4NzMwMTYsMTIwLjg4ODg4OSAwLDEwOC45MDE1ODcgMCw5NC4wNjk4NDEzIEMwLDc5LjIzODA5NTIgMTEuOTg3MzAxNiw2Ny4yNTA3OTM3IDI2LjgxOTA0NzYsNjcuMjUwNzkzNyBMOTQuMDY5ODQxMyw2Ny4yNTA3OTM3IFoiIGZpbGw9IiMzNkM1RjAiPjwvcGF0aD4KCQkJCTxwYXRoIGQ9Ik0yMDEuNTQ5MjA2LDk0LjA2OTg0MTMgQzIwMS41NDkyMDYsNzkuMjM4MDk1MiAyMTMuNTM2NTA4LDY3LjI1MDc5MzcgMjI4LjM2ODI1NCw2Ny4yNTA3OTM3IEMyNDMuMiw2Ny4yNTA3OTM3IDI1NS4xODczMDIsNzkuMjM4MDk1MiAyNTUuMTg3MzAyLDk0LjA2OTg0MTMgQzI1NS4xODczMDIsMTA4LjkwMTU4NyAyNDMuMiwxMjAuODg4ODg5IDIyOC4zNjgyNTQsMTIwLjg4ODg4OSBMMjAxLjU0OTIwNiwxMjAuODg4ODg5IEwyMDEuNTQ5MjA2LDk0LjA2OTg0MTMgWiBNMTg4LjEzOTY4Myw5NC4wNjk4NDEzIEMxODguMTM5NjgzLDEwOC45MDE1ODcgMTc2LjE1MjM4MSwxMjAuODg4ODg5IDE2MS4zMjA2MzUsMTIwLjg4ODg4OSBDMTQ2LjQ4ODg4OSwxMjAuODg4ODg5IDEzNC41MDE1ODcsMTA4LjkwMTU4NyAxMzQuNTAxNTg3LDk0LjA2OTg0MTMgTDEzNC41MDE1ODcsMjYuODE5MDQ3NiBDMTM0LjUwMTU4NywxMS45ODczMDE2IDE0Ni40ODg4ODksLTEuNDIxMDg1NDdlLTE0IDE2MS4zMjA2MzUsLTEuNDIxMDg1NDdlLTE0IEMxNzYuMTUyMzgxLC0xLjQyMTA4NTQ3ZS0xNCAxODguMTM5NjgzLDExLjk4NzMwMTYgMTg4LjEzOTY4MywyNi44MTkwNDc2IEwxODguMTM5NjgzLDk0LjA2OTg0MTMgWiIgZmlsbD0iIzJFQjY3RCI+PC9wYXRoPgoJCQkJPHBhdGggZD0iTTE2MS4zMjA2MzUsMjAxLjU0OTIwNiBDMTc2LjE1MjM4MSwyMDEuNTQ5MjA2IDE4OC4xMzk2ODMsMjEzLjUzNjUwOCAxODguMTM5NjgzLDIyOC4zNjgyNTQgQzE4OC4xMzk2ODMsMjQzLjIgMTc2LjE1MjM4MSwyNTUuMTg3MzAyIDE2MS4zMjA2MzUsMjU1LjE4NzMwMiBDMTQ2LjQ4ODg4OSwyNTUuMTg3MzAyIDEzNC41MDE1ODcsMjQzLjIgMTM0LjUwMTU4NywyMjguMzY4MjU0IEwxMzQuNTAxNTg3LDIwMS41NDkyMDYgTDE2MS4zMjA2MzUsMjAxLjU0OTIwNiBaIE0xNjEuMzIwNjM1LDE4OC4xMzk2ODMgQzE0Ni40ODg4ODksMTg4LjEzOTY4MyAxMzQuNTAxNTg3LDE3Ni4xNTIzODEgMTM0LjUwMTU4NywxNjEuMzIwNjM1IEMxMzQuNTAxNTg3LDE0Ni40ODg4ODkgMTQ2LjQ4ODg4OSwxMzQuNTAxNTg3IDE2MS4zMjA2MzUsMTM0LjUwMTU4NyBMMjI4LjU3MTQyOSwxMzQuNTAxNTg3IEMyNDMuNDAzMTc1LDEzNC41MDE1ODcgMjU1LjM5MDQ3NiwxNDYuNDg4ODg5IDI1NS4zOTA0NzYsMTYxLjMyMDYzNSBDMjU1LjM5MDQ3NiwxNzYuMTUyMzgxIDI0My40MDMxNzUsMTg4LjEzOTY4MyAyMjguNTcxNDI5LDE4OC4xMzk2ODMgTDE2MS4zMjA2MzUsMTg4LjEzOTY4MyBaIiBmaWxsPSIjRUNCMjJFIj48L3BhdGg+CgkJPC9nPjwvc3ZnPg==" alt="" width="22" height="22" loading="lazy"><span>Powiadomienia</span></span></li></ol>
+            <div class="case__res"><h4>Co się zmieniło</h4><ul><li>Zgłoszenia z formularzy i maili trafiają od razu w jedno miejsce.</li><li>Spotkania i przypomnienia ustawiają się same.</li><li>Zespół przestał ręcznie przepisywać dane między programami.</li></ul></div>
+            <!-- Miejsce na liczby z wdrożenia (np. zaoszczędzone godziny w miesiącu), gdy klient je potwierdzi -->
+            <p class="case__tools"><b>Połączone narzędzia:</b> n8n, Gmail, Arkusze Google, Kalendarz Google, komunikator zespołu</p>
+          </div>
+        </article>
+        <article class="case" style="--ag: #4F7A55">
+          <figure class="case__img"><img src="https://images.unsplash.com/photo-1772588627327-1eeddcf73c11?w=900&q=72&auto=format&fit=crop" alt="Osoba przegląda dokumenty przy kalkulatorze i laptopie" width="900" height="600" loading="lazy" decoding="async"><figcaption>Zdjęcie: <a href="https://unsplash.com/photos/0oZpRxG5Hkk?utm_source=zaloga_ai&amp;utm_medium=referral" rel="noopener">Kelly Sikkema</a> / Unsplash</figcaption></figure>
+          <div class="case__body stack-4">
+            <span class="case__tag">Biuro rachunkowe · Polska</span>
+            <h3>Księgowy AI: od faktury w mailu do przypomnienia o płatności</h3>
+            <p>Pracownik AI wyłapuje faktury z poczty, odczytuje dane i zapisuje je w arkuszu. Łączy się z systemem do fakturowania, liczy sumy i terminy, wysyła klientom przypomnienia o płatnościach i odkłada każdy dokument do uporządkowanej biblioteki.</p>
+            <ol class="flow" aria-label="Przepływ pracy"><li class="flow__step"><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjA0IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjIwNCI+PGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMTY1IiB4Mj0iMTY1IiB5MT0iNDQiIHkyPSIxNjYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzYwZDY3MyI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuMTciIHN0b3AtY29sb3I9IiM0MmM4NjgiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM5IiBzdG9wLWNvbG9yPSIjMGViYzVmIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC42MiIgc3RvcC1jb2xvcj0iIzAwYTliYiI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuODYiIHN0b3AtY29sb3I9IiMzYzkwZmYiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzE4NmZmIj48L3N0b3A+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSI4IiB4Mj0iMTg0IiB5MT0iNDYuMTMiIHkyPSI0Ni4xMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuMDgiIHN0b3AtY29sb3I9IiNmZjYzYTAiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjMiIHN0b3AtY29sb3I9IiNmYzQxM2QiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmYzQxM2QiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjY1IiBzdG9wLWNvbG9yPSIjZmM0MTNkIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iI2ZjNWMzMCI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAuODYiIHN0b3AtY29sb3I9IiNmZWIxMGMiPjwvc3RvcD4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwLjkxIiBzdG9wLWNvbG9yPSIjZmVjNzAwIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC45NiIgc3RvcC1jb2xvcj0iI2ZmZGIwZiI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjQ1NDU0MiwgMCwgMCwgMS40NTQ1NDIsIC0xMS42MzYwNjMsIC0zNy44MTc2OTYpIj4KICAgICAgPHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTE0NiA0NGgzOHYxMTBjMCA2LjYyNy01LjM3MyAxMi0xMiAxMmgtMjBhNiA2IDAgMCAxLTYtNnoiPjwvcGF0aD4KICAgICAgPHBhdGggZmlsbD0iI2ZjNDEzZCIgZD0iTTQ2IDQ0SDh2MTEwYzAgNi42MjcgNS4zNzMgMTIgMTIgMTJoMjBhNiA2IDAgMCAwIDYtNnoiPjwvcGF0aD4KICAgICAgPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTM5LjIyNiAzMC40NTZjLTguMDMzLTYuNzUyLTIwLjAxOC01LjcxNC0yNi43NyAyLjMxOS02Ljc1MiA4LjAzMi01LjcxNCAyMC4wMTcgMi4zMTkgMjYuNzdsNzYuMDc4IDYzLjk0OWE4IDggMCAwIDAgMTAuMjk1IDBsNzYuMDc4LTYzLjk1YzguMDMyLTYuNzUyIDkuMDctMTguNzM3IDIuMzE4LTI2Ljc3LTYuNzUyLTguMDMyLTE4LjczNy05LjA3LTI2Ljc2OS0yLjMxOEw5NiA3OC4xOHoiPjwvcGF0aD4KICAgIDwvZz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Faktury z maila</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIuNzkzIC0wLjQ4IDE4LjQxNSAyNC45NiIgd2lkdGg9IjE4LjQxIiBoZWlnaHQ9IjI0Ljk2IiBmaWxsPSIjMzRBODUzIj48cGF0aCBkPSJNMTEuMzE4IDEyLjU0NUg3Ljkxdi0xLjkwOWgzLjQxdjEuOTF6TTE0LjcyOCAwdjZoNmwtNi02em0xLjM2MyAxMC42MzZoLTMuNDF2MS45MWgzLjQxdi0xLjkxem0wIDMuMjczaC0zLjQxdjEuOTFoMy40MXYtMS45MXpNMjAuNzI3IDYuNXYxNS44NjRjMCAuOTA0LS43MzIgMS42MzYtMS42MzYgMS42MzZINC45MDlhMS42MzYgMS42MzYgMCAwIDEtMS42MzYtMS42MzZWMS42MzZDMy4yNzMuNzMyIDQuMDA1IDAgNC45MDkgMGg5LjMxOHY2LjVoNi41em0tMy4yNzMgMi43NzNINi41NDV2Ny45MDloMTAuOTF2LTcuOTF6bS02LjEzNiA0LjYzNkg3LjkxdjEuOTFoMy40MXYtMS45MXoiLz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Arkusz</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTMgMTZIOG02LThIOG04IDRIOE00IDNhMSAxIDAgMCAxIDEtMWExLjMgMS4zIDAgMCAxIC43LjJsLjkzMy42YTEuMyAxLjMgMCAwIDAgMS40IDBsLjkzNC0uNmExLjMgMS4zIDAgMCAxIDEuNCAwbC45MzMuNmExLjMgMS4zIDAgMCAwIDEuNCAwbC45MzMtLjZhMS4zIDEuMyAwIDAgMSAxLjQgMGwuOTM0LjZhMS4zIDEuMyAwIDAgMCAxLjQgMGwuOTMzLS42QTEuMyAxLjMgMCAwIDEgMTkgMmExIDEgMCAwIDEgMSAxdjE4YTEgMSAwIDAgMS0xIDFhMS4zIDEuMyAwIDAgMS0uNy0uMmwtLjkzMy0uNmExLjMgMS4zIDAgMCAwLTEuNCAwbC0uOTM0LjZhMS4zIDEuMyAwIDAgMS0xLjQgMGwtLjkzMy0uNmExLjMgMS4zIDAgMCAwLTEuNCAwbC0uOTMzLjZhMS4zIDEuMyAwIDAgMS0xLjQgMGwtLjkzNC0uNmExLjMgMS4zIDAgMCAwLTEuNCAwbC0uOTMzLjZhMS4zIDEuMyAwIDAgMS0uNy4yYTEgMSAwIDAgMS0xLTF6Ii8+PC9zdmc+" alt="" width="22" height="22" loading="lazy"><span>System do fakturowania</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTAuMjY4IDIxYTIgMiAwIDAgMCAzLjQ2NCAwTTIyIDhjMC0yLjMtLjgtNC4zLTItNk0zLjI2MiAxNS4zMjZBMSAxIDAgMCAwIDQgMTdoMTZhMSAxIDAgMCAwIC43NC0xLjY3M0MxOS40MSAxMy45NTYgMTggMTIuNDk5IDE4IDhBNiA2IDAgMCAwIDYgOGMwIDQuNDk5LTEuNDExIDUuOTU2LTIuNzM4IDcuMzI2TTQgMkMyLjggMy43IDIgNS43IDIgOCIvPjwvc3ZnPg==" alt="" width="22" height="22" loading="lazy"><span>Przypomnienia</span></span></li><li class="flow__step flow__step--next"><span class="flow__arrow" aria-hidden="true">→</span><span class="flow__pill"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMyRTJBMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJtNiAxNGwxLjUtMi45QTIgMiAwIDAgMSA5LjI0IDEwSDIwYTIgMiAwIDAgMSAxLjk0IDIuNWwtMS41NCA2YTIgMiAwIDAgMS0xLjk1IDEuNUg0YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDMuOWEyIDIgMCAwIDEgMS42OS45bC44MSAxLjJhMiAyIDAgMCAwIDEuNjcuOUgxOGEyIDIgMCAwIDEgMiAydjIiLz48L3N2Zz4=" alt="" width="22" height="22" loading="lazy"><span>Biblioteka dokumentów</span></span></li></ol>
+            <div class="case__res"><h4>Co się zmieniło</h4><ul><li>Faktury nie giną w skrzynce i nie trzeba ich przepisywać.</li><li>Klienci dostają przypomnienia o terminach bez pilnowania kalendarza.</li><li>Każdy dokument da się znaleźć w kilka sekund.</li></ul></div>
+            <!-- Miejsce na liczby z wdrożenia (np. zaoszczędzone godziny w miesiącu), gdy klient je potwierdzi -->
+            <p class="case__tools"><b>Połączone narzędzia:</b> Gmail, Arkusze Google, system do fakturowania, dysk z biblioteką dokumentów</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
   <section class="section" id="pytania" aria-labelledby="pytania-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -671,13 +751,13 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
             <p class="field__error" id="f-email-err" hidden>Wpisz adres e-mail ze znakiem @, np. jan@firma.pl.</p></div>
           <fieldset class="choices">
             <legend>Których pracowników chcesz poznać?</legend>
-            <label class="choice" style="--c:#1D9E75"><input type="checkbox" name="agents" value="ksiegowosc"><i></i>Księgowość</label>
-            <label class="choice" style="--c:#3E5F8A"><input type="checkbox" name="agents" value="prawo"><i></i>Prawo</label>
-            <label class="choice" style="--c:#D4537E"><input type="checkbox" name="agents" value="marketing"><i></i>Marketing</label>
-            <label class="choice" style="--c:#0E8FA0"><input type="checkbox" name="agents" value="biuro"><i></i>Biuro</label>
-            <label class="choice" style="--c:#D98A12"><input type="checkbox" name="agents" value="kadry"><i></i>Kadry i finanse</label>
-            <label class="choice" style="--c:#D85A30"><input type="checkbox" name="agents" value="sprzedaz"><i></i>Sprzedaż</label>
-            <label class="choice" style="--c:#0F2A4A"><input type="checkbox" name="custom" value="tak"><i></i>Pracownik na miarę</label>
+            <label class="choice" style="--c:#4F7A55"><input type="checkbox" name="agents" value="ksiegowosc"><i></i>Księgowość</label>
+            <label class="choice" style="--c:#4A6180"><input type="checkbox" name="agents" value="prawo"><i></i>Prawo</label>
+            <label class="choice" style="--c:#B5566E"><input type="checkbox" name="agents" value="marketing"><i></i>Marketing</label>
+            <label class="choice" style="--c:#3D7F80"><input type="checkbox" name="agents" value="biuro"><i></i>Biuro</label>
+            <label class="choice" style="--c:#B9832B"><input type="checkbox" name="agents" value="kadry"><i></i>Kadry i finanse</label>
+            <label class="choice" style="--c:#C2683D"><input type="checkbox" name="agents" value="sprzedaz"><i></i>Sprzedaż</label>
+            <label class="choice" style="--c:#2E2A22"><input type="checkbox" name="custom" value="tak"><i></i>Pracownik na miarę</label>
           </fieldset>
           <div class="field"><label for="f-msg">Czym zajmuje się Twoja firma?</label>
             <textarea id="f-msg" name="message" rows="3" aria-describedby="f-msg-err"></textarea>
@@ -704,15 +784,19 @@ main > .section:not(.ground-inverse), main > .hero { background: transparent; }
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#0F2A4A"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#2F6FED"/><rect x="8" y="22" width="18" height="5" fill="#1D9E75"/></svg>Załoga AI</a>
+          <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#2E2A22"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#A84E2B"/><rect x="8" y="22" width="18" height="5" fill="#4F7A55"/></svg>Załoga AI</a>
           <p class="footer__lede">Wdrażamy gotowych pracowników AI w małych firmach i szkolimy zespoły.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Pracownicy</h3><ul><li><a href="#pracownicy">Gotowe role</a></li><li><a href="#na-miare">Na miarę</a></li></ul></div>
+        <div class="span-2 start-5 footer__col"><h3>Pracownicy</h3><ul><li><a href="/pracownicy/asystent-ksiegowy/">Asystent księgowy</a></li><li><a href="/pracownicy/asystent-prawny/">Asystent prawny</a></li><li><a href="/pracownicy/specjalista-marketingu/">Marketing</a></li><li><a href="/pracownicy/asystent-biura/">Asystent biura</a></li><li><a href="/pracownicy/kadry-i-finanse/">Kadry i finanse</a></li><li><a href="/pracownicy/asystent-sprzedazy/">Sprzedaż</a></li><li><a href="#na-miare">Na miarę</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Branże</h3><ul><li><a href="/branze/biuro-rachunkowe/">Biuro rachunkowe</a></li><li><a href="/branze/kancelaria-prawna/">Kancelaria prawna</a></li><li><a href="/branze/biuro-nieruchomosci/">Biuro nieruchomości</a></li><li><a href="/branze/agencja-marketingowa/">Agencja marketingowa</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Wdrożenie</h3><ul><li><a href="#jak-to-dziala">Cztery kroki</a></li><li><a href="#panel">Panel zespołu</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Firma</h3><ul><li><a href="#cennik">Cena</a></li><li><a href="#dane">Twoje dane</a></li><li><a href="#pytania">Pytania</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Firma</h3><ul><li><a href="#cennik">Cena</a></li><li><a href="/bezpieczenstwo-danych/">Bezpieczeństwo i RODO</a></li><li><a href="#wdrozenia">Przykłady wdrożeń</a></li><li><a href="#pytania">Pytania</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Załoga AI</span>
+        <!-- DANE FIRMY: uzupełnij i odkomentuj
+        <span>NIP: 0000000000 · ul. Przykładowa 1, 00-000 Miasto · tel. +48 000 000 000</span>
+        -->
         <div class="socials"></div>
         <span>Nazwy i logo produktów należą do ich właścicieli.</span>
       </div>

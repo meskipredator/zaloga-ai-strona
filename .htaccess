@@ -1,0 +1,28 @@
+# Załoga AI: jedna domena kanoniczna https://zalogaai.pl
+RewriteEngine On
+# kadraai.eu i www -> zalogaai.pl
+# WŁĄCZ (usuń # z dwóch linii niżej), gdy https://zalogaai.pl działa z certyfikatem SSL
+# RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
+# RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
+# www.zalogaai.pl -> zalogaai.pl
+RewriteCond %{HTTP_HOST} ^www\.zalogaai\.pl$ [NC]
+RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
+# http -> https (tylko kadraai.eu, dopóki zalogaai.pl nie ma potwierdzonego SSL)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+DirectoryIndex index.html
+ErrorDocument 404 /index.html
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

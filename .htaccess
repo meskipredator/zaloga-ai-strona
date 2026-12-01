@@ -1,16 +1,14 @@
 # Załoga AI: jedna domena kanoniczna https://zalogaai.pl
 RewriteEngine On
 # kadraai.eu i www -> zalogaai.pl
-# WŁĄCZ (usuń # z dwóch linii niżej), gdy https://zalogaai.pl działa z certyfikatem SSL
-# RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
-# RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
+RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
 # www.zalogaai.pl -> zalogaai.pl
 RewriteCond %{HTTP_HOST} ^www\.zalogaai\.pl$ [NC]
 RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
-# http -> https (tylko kadraai.eu, dopóki zalogaai.pl nie ma potwierdzonego SSL)
+# http -> https
 RewriteCond %{HTTPS} off
-RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteRule ^(.*)$ https://zalogaai.pl/$1 [R=301,L]
 
 DirectoryIndex index.html
 ErrorDocument 404 /404.html

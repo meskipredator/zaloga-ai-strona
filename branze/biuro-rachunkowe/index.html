@@ -247,6 +247,97 @@ html[data-ground="sand"] { --ground-bg: #e6d3b8; --ground-surface: #efe2cc; --gr
 .case__res li::marker { color: var(--ag); }
 .case__tools { font-size: 14px; color: var(--p-muted, #5e5544); margin-top: auto !important; padding-top: 12px; border-top: 1px solid var(--line); }
 .case__tools b { font-weight: 600; color: var(--p-ink, #2e2a22); }
+
+/* ===== kolor: cała załoga w hero, sekcje w kolorach pracowników ===== */
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -80px 0 auto; height: 760px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 8% 18%, rgb(79 122 85 / .30), transparent 70%),
+    radial-gradient(34% 40% at 30% 4%, rgb(185 131 43 / .26), transparent 70%),
+    radial-gradient(36% 44% at 72% 6%, rgb(181 86 110 / .24), transparent 70%),
+    radial-gradient(38% 46% at 95% 26%, rgb(74 97 128 / .28), transparent 70%); }
+.hl { font-style: italic; color: var(--p-accent); padding-right: .06em; }
+.hero__window--crew { position: relative; background:
+  radial-gradient(55% 75% at 0% 100%, #4F7A55 0, transparent 70%),
+  radial-gradient(45% 70% at 28% 115%, #B9832B 0, transparent 70%),
+  radial-gradient(50% 75% at 58% 110%, #C2683D 0, transparent 70%),
+  radial-gradient(45% 70% at 82% 105%, #B5566E 0, transparent 70%),
+  radial-gradient(50% 80% at 104% 70%, #4A6180 0, transparent 70%),
+  radial-gradient(40% 60% at 70% -10%, #3D7F80 0, transparent 70%),
+  linear-gradient(#e9dcc4, #e4d2b6) !important; }
+.hero__window--crew::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: multiply; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+.chips { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #fffdf7;
+  color: #2e2a22; font: 500 13px/1.2 var(--font-text); box-shadow: 0 10px 24px -10px rgb(46 42 34 / .45), 0 0 0 1px rgb(46 42 34 / .06); white-space: nowrap;
+  animation: chip-float 7s ease-in-out infinite; }
+.chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); display: grid; place-items: center; flex: none; }
+.chip i::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.chip--a { left: 1.6%; top: 22%; } .chip--b { right: 1.6%; top: 14%; animation-delay: -2s; }
+.chip--c { left: 2.4%; bottom: 22%; animation-delay: -4s; } .chip--d { right: 2%; bottom: 30%; animation-delay: -1s; }
+@media (min-width: 1181px) { .hero__window--crew .zw { width: min(100% - 440px, 900px); } }
+@keyframes chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+@media (max-width: 1180px) { .chips { display: none; } }
+
+/* siatka w tle całej strony */
+html { --grid-c: rgb(46 42 34 / .055); background-color: var(--bg);
+  background-image: linear-gradient(var(--grid-c) 1px, transparent 1px), linear-gradient(90deg, var(--grid-c) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center top; }
+main > .section.band { background-image: linear-gradient(var(--grid-c) 1px, transparent 1px), linear-gradient(90deg, var(--grid-c) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center top; }
+main > .section.band--dark { --grid-c: rgb(255 248 238 / .07); }
+/* sekcje: każda prowadzona kolorem jednego pracownika */
+main > .section.band { background-color: var(--band-bg); --bg: var(--band-bg); --surface: var(--band-surface, #fbf8f0); }
+main > .section.band--dark { --ink: #f7f2e6; --muted: rgb(247 242 230 / .78); --line: rgb(247 242 230 / .16); --line-strong: rgb(247 242 230 / .3); color: var(--ink); }
+main > .section.band--dark :is(h2, h3, p, li, span) { color: inherit; }
+main > .section.band--dark .muted, main > .section.band--dark .t-lead { color: var(--muted); }
+#zasada.band { --band-bg: #34503a; }
+#dane.band { --band-bg: #e3e9f1; }
+#cennik.band { --band-bg: #a84e2b; }
+#jak-to-dziala.band { --band-bg: #dcebea; }
+#wdrozenia.band { --band-bg: #f3e6c8; }
+#rozmowa.band { --band-bg: #e6ead8; }
+#rozmowa.band :is(input[type=text], input[type=email], textarea) { background: #fffdf9; }
+#rozmowa.band input[type=checkbox] { background-color: #fffdf9; }
+#cennik.band--dark .t-stat, #cennik.band--dark h2 { color: #fff8ee; }
+main > .section.band + .section.band::before, main > .section.band::before { display: none; }
+
+/* ===== góra: większy napis, mocniejsze kolory, ozdoby na siatce ===== */
+.hero--centred h1 { font-size: clamp(42px, 4.6vw + 8px, 84px) !important; max-width: 1100px !important; line-height: .98; }
+.hero { background-color: var(--bg); background-image: linear-gradient(var(--grid-c) 1px, transparent 1px), linear-gradient(90deg, var(--grid-c) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: calc(50% - 24px) 0; }
+.hero::before { background:
+    radial-gradient(34% 44% at 6% 16%, rgb(79 122 85 / .42), transparent 70%),
+    radial-gradient(30% 40% at 28% 0%, rgb(185 131 43 / .38), transparent 70%),
+    radial-gradient(32% 42% at 74% 2%, rgb(181 86 110 / .36), transparent 70%),
+    radial-gradient(34% 46% at 96% 24%, rgb(74 97 128 / .42), transparent 70%) !important; }
+.cells { position: absolute; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.cells i { position: absolute; width: 47px; height: 47px; left: calc(50% + var(--x) * 48px + 1px); top: calc(var(--y) * 48px + 1px); background: var(--c); opacity: .16; }
+.cells i:nth-child(3n) { opacity: .24; }
+.cells .plus { position: absolute; width: 15px; height: 15px; left: calc(50% + var(--x) * 48px - 7px); top: calc(var(--y) * 48px - 7px);
+  background: linear-gradient(#a84e2b, #a84e2b) center/15px 2px no-repeat, linear-gradient(#a84e2b, #a84e2b) center/2px 15px no-repeat; opacity: .7; }
+@media (max-width: 900px) { .cells i:nth-child(odd) { display: none; } }
+.hero__window--crew { background:
+  radial-gradient(55% 80% at 0% 100%, #4F7A55 0, transparent 72%),
+  radial-gradient(45% 75% at 28% 118%, #B9832B 0, transparent 72%),
+  radial-gradient(50% 80% at 58% 112%, #C2683D 0, transparent 72%),
+  radial-gradient(45% 75% at 84% 108%, #B5566E 0, transparent 72%),
+  radial-gradient(50% 85% at 104% 60%, #4A6180 0, transparent 72%),
+  radial-gradient(45% 70% at 72% -8%, #3D7F80 0, transparent 72%),
+  radial-gradient(40% 60% at 18% -6%, #B9832B 0, transparent 72%),
+  linear-gradient(#e2cfad, #dcc4a0) !important; }
+/* Dlaczego my */
+#dlaczego.band { --band-bg: #f1e3d3; }
+#dlaczego h2 { font-size: clamp(30px, 2.4vw + 10px, 46px); }
+.why { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.why li { padding: 14px 16px; border-radius: 12px; background: #fffdf7; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); position: relative; padding-left: 46px; }
+.why li::before { content: ""; position: absolute; left: 16px; top: 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
+.why li::after { content: ""; position: absolute; left: 21px; top: 23px; width: 8px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg); }
+.why b { font-weight: 600; }
+#dlaczego .cmp { background: #fffdf7; border-radius: 16px; padding: 8px 22px; border: 1px solid var(--line); align-self: start; }
+#dlaczego .cmp__row:last-child { border-bottom: 0; }
+@media (max-width: 639px) { #dlaczego .cmp [data-l]::after { content: none; } #dlaczego .cmp [data-l] { display: block; } #dlaczego .cmp [data-l]::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; width: auto; height: auto; background: none; border-radius: 0; } #dlaczego .cmp__row > :first-child { font-weight: 600; color: var(--ink); } }
 </style>
 <link rel="canonical" href="https://zalogaai.pl/branze/biuro-rachunkowe/">
 <meta property="og:url" content="https://zalogaai.pl/branze/biuro-rachunkowe/">
@@ -257,7 +348,7 @@ html[data-ground="sand"] { --ground-bg: #e6d3b8; --ground-surface: #efe2cc; --gr
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Przejdź do treści</a>
-    <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#2E2A22"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#A84E2B"/><rect x="8" y="22" width="18" height="5" fill="#4F7A55"/></svg>Załoga AI</a>
+    <a class="nav__logo" href="#top"><svg class="zmark" viewBox="-31 -31 62 62" aria-hidden="true"><g fill="none" stroke-width="10"><circle r="23" stroke="#4F7A55" stroke-dasharray="21.3 123.2" transform="rotate(-90)"/><circle r="23" stroke="#4A6180" stroke-dasharray="21.3 123.2" transform="rotate(-30)"/><circle r="23" stroke="#B5566E" stroke-dasharray="21.3 123.2" transform="rotate(30)"/><circle r="23" stroke="#3D7F80" stroke-dasharray="21.3 123.2" transform="rotate(90)"/><circle r="23" stroke="#B9832B" stroke-dasharray="21.3 123.2" transform="rotate(150)"/><circle r="23" stroke="#C2683D" stroke-dasharray="21.3 123.2" transform="rotate(210)"/></g><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#2E2A22"/></svg>Załoga AI</a>
     <nav class="nav__links" aria-label="Główna">
       <div class="nav__item">
         <a class="nav__link" href="/#pracownicy">Pracownicy <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -283,6 +374,7 @@ html[data-ground="sand"] { --ground-bg: #e6d3b8; --ground-surface: #efe2cc; --gr
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="/#dlaczego">Dlaczego my</a></div>
       <div class="nav__item"><a class="nav__link" href="/#jak-to-dziala">Jak to działa</a></div>
       <div class="nav__item"><a class="nav__link" href="/#wdrozenia">Przykłady</a></div>
       <div class="nav__item"><a class="nav__link" href="/#cennik">Cena</a></div>
@@ -337,7 +429,7 @@ html[data-ground="sand"] { --ground-bg: #e6d3b8; --ground-surface: #efe2cc; --gr
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><svg class="zmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#2E2A22"/><rect x="8" y="7" width="18" height="5" fill="#fff"/><path d="M19.5 12H26L14.5 22H8Z" fill="#A84E2B"/><rect x="8" y="22" width="18" height="5" fill="#4F7A55"/></svg>Załoga AI</a>
+          <a class="nav__logo" href="#top"><svg class="zmark" viewBox="-31 -31 62 62" aria-hidden="true"><g fill="none" stroke-width="10"><circle r="23" stroke="#4F7A55" stroke-dasharray="21.3 123.2" transform="rotate(-90)"/><circle r="23" stroke="#4A6180" stroke-dasharray="21.3 123.2" transform="rotate(-30)"/><circle r="23" stroke="#B5566E" stroke-dasharray="21.3 123.2" transform="rotate(30)"/><circle r="23" stroke="#3D7F80" stroke-dasharray="21.3 123.2" transform="rotate(90)"/><circle r="23" stroke="#B9832B" stroke-dasharray="21.3 123.2" transform="rotate(150)"/><circle r="23" stroke="#C2683D" stroke-dasharray="21.3 123.2" transform="rotate(210)"/></g><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#2E2A22"/></svg>Załoga AI</a>
           <p class="footer__lede">Wdrażamy gotowych pracowników AI w małych firmach i szkolimy zespoły.</p>
         </div>
         <div class="span-2 start-5 footer__col"><h3>Pracownicy</h3><ul><li><a href="/pracownicy/asystent-ksiegowy/">Asystent księgowy</a></li><li><a href="/pracownicy/asystent-prawny/">Asystent prawny</a></li><li><a href="/pracownicy/specjalista-marketingu/">Marketing</a></li><li><a href="/pracownicy/asystent-biura/">Asystent biura</a></li><li><a href="/pracownicy/kadry-i-finanse/">Kadry i finanse</a></li><li><a href="/pracownicy/asystent-sprzedazy/">Sprzedaż</a></li><li><a href="/#na-miare">Na miarę</a></li></ul></div>

@@ -364,6 +364,10 @@ main > .section.band { --fade: 120px; --grid-c: rgb(46 42 34 / .07);
 main > .section.band--dark { --grid-c: rgb(255 248 238 / .08); --fade: 140px; }
 main > .band + .section::before, main > .section.band::before { display: none !important; }
 @media (max-width: 700px) { main > .section.band { --fade: 70px; } main > .section.band--dark { --fade: 90px; } }
+
+/* okienka z animacjami: czyste, białe tło bez plam */
+.panel.panel--clean { background: #fffefb !important; border: 1px solid rgb(46 42 34 / .09); box-shadow: 0 1px 2px rgb(46 42 34 / .05), 0 18px 40px -26px rgb(46 42 34 / .28); }
+.panel.panel--clean > :is(.ui, .ly-piece, div) { box-shadow: 0 0 0 1px rgb(46 42 34 / .07), 0 10px 24px -16px rgb(46 42 34 / .25); }
 </style>
 </head>
 <body>
@@ -680,7 +684,7 @@ main > .band + .section::before, main > .section.band::before { display: none !i
             <span class="step-num">1</span>
             <h3>Rozmawiamy o Twojej firmie</h3>
             <p>Pytamy, co zajmuje Twojemu zespołowi najwięcej czasu, i razem wybieramy pracowników.</p>
-            <div class="panel" data-fx="grain-gradient" data-fx-seed="21" data-fx-params='{"drift":0}'>
+            <div class="panel panel--clean">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px" data-ui-loop>
                 <div class="ui ui-panel ui-checks" data-ui="checklist">
                   <div class="ui-checks__head"><div class="ui-title">Notatka z rozmowy</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 z 5</div></div>
@@ -700,7 +704,7 @@ main > .band + .section::before, main > .section.band::before { display: none !i
             <span class="step-num">2</span>
             <h3>Uczymy pracowników Twoich dokumentów</h3>
             <p>Wgrywamy cenniki, wzory umów i procedury, żeby pracownik od początku znał Twoją firmę.</p>
-            <div class="panel" data-fx="grain-gradient" data-fx-seed="34" data-fx-params='{"drift":0}'>
+            <div class="panel panel--clean">
               <div class="stage stage--fade-br"><div class="at-corner wide" style="--w:680px">
                 <div class="ui ui-files" data-ui="files" data-reading="Czytam {n} z {total}">
                   <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 plików przeczytanych</span></div>
@@ -723,7 +727,7 @@ main > .band + .section::before, main > .section.band::before { display: none !i
           <span class="step-num">3</span>
           <h3>Podłączamy Twoje narzędzia</h3>
           <p>Pocztę, kalendarz i arkusze łączymy z pracownikami na Twoich kontach, tylko tam, gdzie się zgodzisz.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="47" data-fx-params='{"drift":0}'>
+          <div class="panel panel--clean">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:24px">
               <div class="ui ui-panel ui-apps" data-ui="integrations">
                 <div class="ui-head"><div class="ui-title">Połączone konta</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 połączone</div></div>
@@ -741,7 +745,7 @@ main > .band + .section::before, main > .section.band::before { display: none !i
           <span class="step-num">4</span>
           <h3>Szkolimy Twój zespół</h3>
           <p>Pokazujemy, jak zlecać zadania i zatwierdzać szkice. Szkolenie jest w cenie, tak jak późniejsza opieka.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="58" data-fx-params='{"drift":0}'>
+          <div class="panel panel--clean">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:24px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>

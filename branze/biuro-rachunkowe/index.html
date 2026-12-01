@@ -361,6 +361,10 @@ main > .section.band { --fade: 120px; --grid-c: rgb(46 42 34 / .07);
 main > .section.band--dark { --grid-c: rgb(255 248 238 / .08); --fade: 140px; }
 main > .band + .section::before, main > .section.band::before { display: none !important; }
 @media (max-width: 700px) { main > .section.band { --fade: 70px; } main > .section.band--dark { --fade: 90px; } }
+
+/* okienka z animacjami: czyste, białe tło bez plam */
+.panel.panel--clean { background: #fffefb !important; border: 1px solid rgb(46 42 34 / .09); box-shadow: 0 1px 2px rgb(46 42 34 / .05), 0 18px 40px -26px rgb(46 42 34 / .28); }
+.panel.panel--clean > :is(.ui, .ly-piece, div) { box-shadow: 0 0 0 1px rgb(46 42 34 / .07), 0 10px 24px -16px rgb(46 42 34 / .25); }
 </style>
 <link rel="canonical" href="https://zalogaai.pl/branze/biuro-rachunkowe/">
 <meta property="og:url" content="https://zalogaai.pl/branze/biuro-rachunkowe/">

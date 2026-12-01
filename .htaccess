@@ -13,7 +13,7 @@ RewriteCond %{HTTP_HOST} ^(www\.)?kadraai\.eu$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 DirectoryIndex index.html
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_expires.c>
   ExpiresActive On

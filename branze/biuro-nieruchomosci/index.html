@@ -338,6 +338,29 @@ main > .section.band + .section.band::before, main > .section.band::before { dis
 #dlaczego .cmp { background: #fffdf7; border-radius: 16px; padding: 8px 22px; border: 1px solid var(--line); align-self: start; }
 #dlaczego .cmp__row:last-child { border-bottom: 0; }
 @media (max-width: 639px) { #dlaczego .cmp [data-l]::after { content: none; } #dlaczego .cmp [data-l] { display: block; } #dlaczego .cmp [data-l]::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; width: auto; height: auto; background: none; border-radius: 0; } #dlaczego .cmp__row > :first-child { font-weight: 600; color: var(--ink); } }
+
+/* ===== spójna, ziemista paleta sekcji i miękkie przejścia ===== */
+#dlaczego.band { --band-bg: #efe2cc; }
+#zasada.band { --band-bg: #3f4a30; }
+#dane.band { --band-bg: #e3e6d0; }
+#cennik.band { --band-bg: #a5502e; }
+#jak-to-dziala.band { --band-bg: #f2dccb; }
+#wdrozenia.band { --band-bg: #e7e3c9; }
+#rozmowa.band { --band-bg: #efe2cc; }
+#na-miare.band { --band-bg: #2e2a22; }
+main > .section.band { --fade: 120px; --grid-c: rgb(46 42 34 / .07);
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--grid-c) 1px, transparent 1px), linear-gradient(90deg, var(--grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--band-bg) 18%, transparent) calc(var(--fade) * .3), color-mix(in srgb, var(--band-bg) 55%, transparent) calc(var(--fade) * .6), color-mix(in srgb, var(--band-bg) 88%, transparent) calc(var(--fade) * .85), var(--band-bg) var(--fade), var(--band-bg) calc(100% - var(--fade)), color-mix(in srgb, var(--band-bg) 88%, transparent) calc(100% - var(--fade) * .85), color-mix(in srgb, var(--band-bg) 55%, transparent) calc(100% - var(--fade) * .6), color-mix(in srgb, var(--band-bg) 18%, transparent) calc(100% - var(--fade) * .3), transparent 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%; background-position: calc(50% - 24px) 0, calc(50% - 24px) 0, 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--fade) * .6), #000 calc(100% - var(--fade) * .6), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--fade) * .6), #000 calc(100% - var(--fade) * .6), transparent 100%);
+  -webkit-mask-image: none; mask-image: none;
+  padding-top: calc(var(--fade) + 48px) !important; padding-bottom: calc(var(--fade) + 48px) !important; }
+main > .section.band--dark { --grid-c: rgb(255 248 238 / .08); --fade: 140px; }
+main > .band + .section::before, main > .section.band::before { display: none !important; }
+@media (max-width: 700px) { main > .section.band { --fade: 70px; } main > .section.band--dark { --fade: 90px; } }
 </style>
 <link rel="canonical" href="https://zalogaai.pl/branze/biuro-nieruchomosci/">
 <meta property="og:url" content="https://zalogaai.pl/branze/biuro-nieruchomosci/">
